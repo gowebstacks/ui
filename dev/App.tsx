@@ -620,7 +620,7 @@ export default function App() {
                       </Avatar>
                     }
                     right={
-                      <Badge variant="secondary">Pending</Badge>
+                      <Badge variant="amber" contrast="low">Pending</Badge>
                     }
                   >
                     <EntityContent
@@ -630,7 +630,7 @@ export default function App() {
                   </Entity>
                   <Entity
                     left={<Checkbox defaultChecked aria-label="Select Alan" />}
-                    right={<Badge variant="outline">Owner</Badge>}
+                    right={<Badge variant="gray" contrast="low">Owner</Badge>}
                   >
                     <EntityContent
                       title="Alan Turing"
@@ -660,11 +660,42 @@ export default function App() {
 
             {/* Badge */}
             <Section paddingBlockStart="condensed" paddingBlockEnd="condensed" sectionTitle="Badge">
-              <div className="flex flex-wrap gap-3">
-                <Badge>Default</Badge>
-                <Badge variant="secondary">Secondary</Badge>
-                <Badge variant="destructive">Destructive</Badge>
-                <Badge variant="outline">Outline</Badge>
+              <div className="space-y-6">
+                <div>
+                  <p className="text-xs text-muted-foreground mb-2">Standard contrast (default)</p>
+                  <div className="flex flex-wrap gap-3">
+                    <Badge variant="gray">Gray</Badge>
+                    <Badge variant="blue">Blue</Badge>
+                    <Badge variant="purple">Purple</Badge>
+                    <Badge variant="amber">Amber</Badge>
+                    <Badge variant="red">Red</Badge>
+                    <Badge variant="pink">Pink</Badge>
+                    <Badge variant="green">Green</Badge>
+                    <Badge variant="teal">Teal</Badge>
+                    <Badge variant="inverted">Inverted</Badge>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground mb-2">Low contrast</p>
+                  <div className="flex flex-wrap gap-3">
+                    <Badge variant="gray" contrast="low">Gray</Badge>
+                    <Badge variant="blue" contrast="low">Blue</Badge>
+                    <Badge variant="purple" contrast="low">Purple</Badge>
+                    <Badge variant="amber" contrast="low">Amber</Badge>
+                    <Badge variant="red" contrast="low">Red</Badge>
+                    <Badge variant="pink" contrast="low">Pink</Badge>
+                    <Badge variant="green" contrast="low">Green</Badge>
+                    <Badge variant="teal" contrast="low">Teal</Badge>
+                  </div>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground mb-2">Sizes</p>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Badge size="sm">Small</Badge>
+                    <Badge size="md">Medium</Badge>
+                    <Badge size="lg">Large</Badge>
+                  </div>
+                </div>
               </div>
             </Section>
 
@@ -950,19 +981,19 @@ export default function App() {
                 <TableBody>
                   <TableRow>
                     <TableCell>INV001</TableCell>
-                    <TableCell><Badge>Paid</Badge></TableCell>
+                    <TableCell><Badge variant="green" contrast="low">Paid</Badge></TableCell>
                     <TableCell>Credit Card</TableCell>
                     <TableCell className="text-right">$250.00</TableCell>
                   </TableRow>
                   <TableRow>
                     <TableCell>INV002</TableCell>
-                    <TableCell><Badge variant="outline">Pending</Badge></TableCell>
+                    <TableCell><Badge variant="amber" contrast="low">Pending</Badge></TableCell>
                     <TableCell>PayPal</TableCell>
                     <TableCell className="text-right">$150.00</TableCell>
                   </TableRow>
                   <TableRow>
                     <TableCell>INV003</TableCell>
-                    <TableCell><Badge variant="destructive">Overdue</Badge></TableCell>
+                    <TableCell><Badge variant="red" contrast="low">Overdue</Badge></TableCell>
                     <TableCell>Bank Transfer</TableCell>
                     <TableCell className="text-right">$350.00</TableCell>
                   </TableRow>
@@ -1393,7 +1424,7 @@ export default function App() {
 
             {/* Resizable */}
             <Section paddingBlockStart="condensed" paddingBlockEnd="condensed" sectionTitle="Resizable">
-              <ResizablePanelGroup direction="horizontal" className="max-w-md rounded-lg border border-border">
+              <ResizablePanelGroup orientation="horizontal" className="max-w-md rounded-lg border border-border">
                 <ResizablePanel defaultSize={50}>
                   <div className="flex h-32 items-center justify-center p-6">
                     <span className="text-sm">Panel A</span>

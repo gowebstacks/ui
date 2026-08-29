@@ -10,7 +10,7 @@ const entityVariants = cva(
     variants: {
       variant: {
         default: "",
-        outline: "rounded-md border bg-background",
+        outline: "rounded-md border border-secondary bg-background",
       },
       size: {
         default: "gap-4 px-4 py-3",

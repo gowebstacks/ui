@@ -32,7 +32,7 @@ const TableHeader = React.forwardRef<
   HTMLTableSectionElement,
   React.HTMLAttributes<HTMLTableSectionElement>
 >(({ className, ...props }, ref) => (
-  <thead ref={ref} className={cn("[&_tr]:border-b [&_tr]:border-border", className)} {...props} />
+  <thead ref={ref} className={cn("[&_tr]:border-b [&_tr]:border-secondary", className)} {...props} />
 ))
 TableHeader.displayName = "TableHeader"
 
@@ -65,7 +65,7 @@ const TableFooter = React.forwardRef<
   <tfoot
     ref={ref}
     className={cn(
-      "border-t border-border bg-muted/50 [&>tr]:last:border-b-0",
+      "border-t border-secondary bg-muted/50 [&>tr]:last:border-b-0",
       className
     )}
     {...props}
@@ -82,7 +82,7 @@ const TableRow = React.forwardRef<
     <tr
       ref={ref}
       className={cn(
-        "border-b border-border transition-colors data-[state=selected]:bg-muted",
+        "border-b border-secondary transition-colors data-[state=selected]:bg-muted",
         striped && "even:bg-muted/30",
         interactive && "hover:bg-muted/50",
         className
@@ -102,8 +102,8 @@ const TableHead = React.forwardRef<
     <th
       ref={ref}
       className={cn(
-        "h-10 px-2 text-left align-middle text-muted-foreground [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
-        bordered && "border-r border-border last:border-r-0",
+        "h-10 px-2 text-left align-middle font-normal text-muted-foreground [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
+        bordered && "border-r border-secondary last:border-r-0",
         className
       )}
       {...props}
@@ -122,7 +122,7 @@ const TableCell = React.forwardRef<
       ref={ref}
       className={cn(
         "p-2 align-middle [&:has([role=checkbox])]:pr-0 [&>[role=checkbox]]:translate-y-[2px]",
-        bordered && "border-r border-border last:border-r-0",
+        bordered && "border-r border-secondary last:border-r-0",
         className
       )}
       {...props}
