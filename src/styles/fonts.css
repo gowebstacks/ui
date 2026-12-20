@@ -80,11 +80,12 @@
 /* ── Semantic Font Variables ── */
 :root {
   --font-primary: "Saans";
+  --font-primary-ext: "Saans";
   --font-secondary: "Saans";
   --font-accent: "Saans";
   --font-mono: "TT Interphases Pro Mono";
 
-  --font-body: var(--font-primary), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-primary), var(--font-primary-ext), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-secondary), ui-sans-serif, system-ui, sans-serif;
   --font-heading-display: var(--font-secondary), ui-sans-serif, system-ui, sans-serif;
   --font-heading-accent: var(--font-accent), ui-sans-serif, system-ui, sans-serif;
