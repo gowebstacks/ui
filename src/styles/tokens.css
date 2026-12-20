@@ -1,253 +1,103 @@
-/**
- * Semantic Design Tokens
- * Maps the Webstacks design system to shadcn/ui CSS variables.
- *
- * Layer 1: --color-* primitives (color.css)
- * Layer 2: --token-* semantic tokens (this file, :root / .dark / .light)
- * Layer 3: shadcn variables (--background, --primary, etc.) mapped from --token-*
+/* Design tokens and theme scope for @webstacks/ui.
+ * Light tokens live on .origin; dark tokens apply when html[data-theme='dark']
+ * or .origin[data-theme='dark'] is set.
  */
 
-/* ==========================================================================
-   SEMANTIC TOKENS — :root (light) and .dark overrides
-   ========================================================================== */
-
-:root {
-  /* ── Text ── */
-  --token-text-heading: var(--color-black);
-  --token-text-body: var(--color-neutral-700);
-  --token-text-eyebrow: var(--color-black);
-  --token-text-link: var(--color-black);
-  --token-text-link-hover: var(--color-blue-900);
-  --token-text-hyperlink: var(--color-blue-700);
-  --token-text-hyperlink-hover: var(--color-blue-900);
-  --token-text-button: var(--color-white);
-  --token-text-button-hover: var(--color-white);
-  --token-text-secondary-button: var(--color-black);
-  --token-text-disabled: var(--color-neutral-600);
-  --token-text-placeholder: var(--color-neutral-800);
-  --token-text-nav-item: var(--color-black);
-  --token-text-muted: var(--color-neutral-400);
-  --token-text-subtle: var(--color-neutral-500);
-  --token-text-faint: var(--color-neutral-600);
-  --token-text-on-dark: var(--color-white);
-  --token-text-on-light: var(--color-black);
-  --token-text-inverse: var(--color-white);
-
-  /* ── Surface / Background ── */
-  --token-bg-background: var(--color-white);
-  --token-bg-secondary-background: var(--color-neutral-200);
-  --token-bg-secondary-soft: var(--color-alpha-black-50);
-  --token-bg-card: var(--color-white);
-  --token-bg-button-primary: var(--color-blue-700);
-  --token-bg-button-primary-hover: var(--color-blue-900);
-  --token-bg-button-secondary: var(--color-white);
-  --token-bg-button-secondary-hover: var(--color-neutral-200);
-  --token-bg-disabled: var(--color-neutral-400);
-  --token-bg-input: var(--color-white);
-  --token-bg-card-hover: var(--color-neutral-100);
-  --token-bg-surface-elevated: var(--color-neutral-100);
-  --token-bg-surface-sunken: var(--color-neutral-200);
-  --token-bg-overlay: var(--color-alpha-black-50);
-  --token-bg-muted: var(--color-neutral-50);
-  --token-bg-bleed-hover: var(--color-alpha-black-5);
-
-  /* ── Icon ── */
-  --token-icon-primary: var(--color-blue-700);
-  --token-icon-button: var(--color-white);
-  --token-icon-muted: var(--color-neutral-800);
-  --token-icon-subtle: var(--color-neutral-500);
-
-  /* ── Border / Stroke ── */
-  --token-border-primary: var(--color-blue-600);
-  --token-border-secondary: var(--color-alpha-black-5);
-  --token-border-card: var(--color-neutral-500);
-  --token-border-input: var(--color-neutral-500);
-  --token-border-error: var(--color-error-800);
-  --token-border-warning: var(--color-warning-800);
-  --token-border-success: var(--color-success-800);
-  --token-border-subtle: var(--color-neutral-200);
-  --token-border-strong: var(--color-neutral-700);
-  --token-border-muted: var(--color-neutral-300);
-
-  /* ── Semantic state ── */
-  --token-bg-success: var(--color-success-50);
-  --token-bg-warning: var(--color-warning-50);
-  --token-bg-error: var(--color-error-50);
-  --token-text-success: var(--color-success-700);
-  --token-text-warning: var(--color-warning-700);
-  --token-text-error: var(--color-error-700);
-
-  /* ── Logo ── */
-  --token-logo-icon: var(--color-blue-600);
-  --token-logo-text: var(--color-black);
+/*
+ * Theme tokens. Values mirror Supabase's oklch-derived palette from
+ * supabase/supabase (packages config and ui build CSS sources).
+ * .origin holds LIGHT by default; [data-theme='dark'] swaps both the semantic
+ * --origin tokens and the --color-neutral and --color-alpha-black refs the rest
+ * of this stylesheet uses, so existing rules flip without rewrites. The
+ * data-theme attribute is set on <html> by an inline script in the root
+ * layout before hydration, which is why the dark override is scoped through
+ * html — it prevents a light-mode flash on reload for users who prefer dark.
+ */
+html[data-theme='dark'] {
+  background: oklch(0.17 0 0);
+  color-scheme: dark;
 }
 
-.dark {
-  /* ── Text ── */
-  --token-text-heading: var(--color-white);
-  --token-text-body: var(--color-neutral-200);
-  --token-text-eyebrow: var(--color-white);
-  --token-text-link: var(--color-white);
-  --token-text-link-hover: var(--color-blue-600);
-  --token-text-hyperlink: var(--color-blue-600);
-  --token-text-hyperlink-hover: var(--color-blue-800);
-  --token-text-button: var(--color-white);
-  --token-text-button-hover: var(--color-white);
-  --token-text-secondary-button: var(--color-white);
-  --token-text-disabled: var(--color-neutral-500);
-  --token-text-placeholder: var(--color-neutral-500);
-  --token-text-nav-item: var(--color-white);
-  --token-text-muted: var(--color-neutral-400);
-  --token-text-subtle: var(--color-neutral-500);
-  --token-text-faint: var(--color-neutral-600);
-  --token-text-on-dark: var(--color-white);
-  --token-text-on-light: var(--color-black);
-  --token-text-inverse: var(--color-black);
-
-  /* ── Surface / Background ── */
-  --token-bg-background: var(--color-black);
-  --token-bg-secondary-background: var(--color-neutral-900);
-  --token-bg-secondary-soft: var(--color-alpha-white-50);
-  --token-bg-card: var(--color-black);
-  --token-bg-button-primary: var(--color-blue-700);
-  --token-bg-button-primary-hover: var(--color-blue-900);
-  --token-bg-button-secondary: var(--color-black);
-  --token-bg-button-secondary-hover: var(--color-neutral-100);
-  --token-bg-disabled: var(--color-neutral-600);
-  --token-bg-input: var(--color-neutral-950);
-  --token-bg-card-hover: var(--color-neutral-900);
-  --token-bg-surface-elevated: var(--color-neutral-900);
-  --token-bg-surface-sunken: var(--color-neutral-950);
-  --token-bg-overlay: var(--color-alpha-black-60);
-  --token-bg-muted: var(--color-neutral-950);
-  --token-bg-bleed-hover: var(--color-alpha-white-5);
-
-  /* ── Icon ── */
-  --token-icon-primary: var(--color-blue-600);
-  --token-icon-button: var(--color-white);
-  --token-icon-muted: var(--color-neutral-500);
-  --token-icon-subtle: var(--color-neutral-300);
-
-  /* ── Border / Stroke ── */
-  --token-border-primary: var(--color-blue-600);
-  --token-border-secondary: var(--color-neutral-900);
-  --token-border-card: var(--color-neutral-700);
-  --token-border-input: var(--color-neutral-900);
-  --token-border-error: var(--color-error-800);
-  --token-border-warning: var(--color-warning-800);
-  --token-border-success: var(--color-success-800);
-  --token-border-subtle: var(--color-neutral-800);
-  --token-border-strong: var(--color-neutral-300);
-  --token-border-muted: var(--color-neutral-700);
-
-  /* ── Semantic state ── */
-  --token-bg-success: var(--color-success-900);
-  --token-bg-warning: var(--color-warning-900);
-  --token-bg-error: var(--color-alpha-error);
-  --token-text-success: var(--color-success-200);
-  --token-text-warning: var(--color-warning-200);
-  --token-text-error: var(--color-error-300);
-
-  /* ── Logo ── */
-  --token-logo-icon: var(--color-blue-600);
-  --token-logo-text: var(--color-white);
+html[data-theme='light'] {
+  background: oklch(0.995 0 337.5);
+  color-scheme: light;
 }
 
-/* ==========================================================================
-   SHADCN BRIDGE — maps --token-* to shadcn's expected CSS variables
-   shadcn components use these variables internally (e.g. bg-background,
-   text-primary, border-border, etc.)
-   ========================================================================== */
+.origin {
+  /* Supabase light inputs: primary hue 157.5°, surface hue offset 180°
+     (complementary rose canvas tint), near-white surface, dark text. */
+  --origin-canvas: oklch(0.995 0 337.5);
+  --origin-surface: oklch(1 0 0);
+  --origin-surface-muted: oklch(0.97 0 337.5);
+  --origin-border: oklch(0.1 0 337.5 / 0.1);
+  --origin-border-strong: oklch(0.1 0 337.5 / 0.22);
+  --origin-text: oklch(0.1 0 337.5);
+  --origin-text-secondary: oklch(0.1 0 337.5 / 0.72);
+  --origin-text-muted: oklch(0.1 0 337.5 / 0.5);
+  /* Webstacks brand blue — #235FF6 on webstacks.com. */
+  --origin-accent: oklch(0.57 0.21 263);
+  --origin-accent-soft: oklch(0.57 0.21 263 / 0.14);
+  --origin-shadow: 0 12px 32px oklch(0.1 0 337.5 / 0.08);
+  --origin-radius: 8px;
+  --origin-radius-sm: 6px;
+  --origin-font: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --origin-rail: 48px;
+  --origin-top: 52px;
 
-:root {
-  --background: var(--token-bg-background);
-  --foreground: var(--token-text-heading);
+  /* Override the global --color-* layer so the many hard-coded refs in this
+     stylesheet (var(--color-neutral-50) etc.) also adapt to the theme. */
+  --color-white: oklch(1 0 0);
+  --color-black: oklch(0.1 0 337.5);
+  --color-neutral-50: oklch(0.975 0 337.5);
+  --color-neutral-100: oklch(0.95 0 337.5);
+  --color-neutral-200: oklch(0.9 0 337.5);
+  --color-neutral-500: oklch(0.5 0 337.5);
+  --color-neutral-700: oklch(0.3 0 337.5);
+  --color-neutral-900: oklch(0.15 0 337.5);
+  --color-alpha-black-5: oklch(0.1 0 337.5 / 0.05);
+  --color-alpha-black-10: oklch(0.1 0 337.5 / 0.08);
+  --color-alpha-black-40: oklch(0.1 0 337.5 / 0.32);
 
-  --card: var(--token-bg-card);
-  --card-foreground: var(--token-text-heading);
-
-  --popover: var(--token-bg-card);
-  --popover-foreground: var(--token-text-heading);
-
-  --primary: var(--token-bg-button-primary);
-  --primary-foreground: var(--token-text-button);
-
-  --secondary: var(--token-bg-secondary-background);
-  --secondary-foreground: var(--token-text-secondary-button);
-
-  --muted: var(--token-bg-muted);
-  --muted-foreground: var(--token-text-muted);
-
-  --accent: var(--token-bg-surface-elevated);
-  --accent-foreground: var(--token-text-heading);
-
-  --destructive: var(--color-error-600);
-  --destructive-foreground: var(--color-white);
-
-  --border: var(--token-border-subtle);
-  --input: var(--token-border-input);
-  --ring: var(--token-border-primary);
-
-  --radius: 0.5rem;
-
-  --chart-1: var(--color-blue-600);
-  --chart-2: var(--color-teal-500);
-  --chart-3: var(--color-mint-500);
-  --chart-4: var(--color-purple-500);
-  --chart-5: var(--color-orange-500);
-
-  /* Sidebar */
-  --sidebar-background: var(--token-bg-background);
-  --sidebar-foreground: var(--token-text-body);
-  --sidebar-primary: var(--token-bg-button-primary);
-  --sidebar-primary-foreground: var(--token-text-button);
-  --sidebar-accent: var(--token-bg-surface-elevated);
-  --sidebar-accent-foreground: var(--token-text-heading);
-  --sidebar-border: var(--token-border-subtle);
-  --sidebar-ring: var(--token-border-primary);
+  color-scheme: light;
+  min-height: 100dvh;
+  background: var(--origin-canvas);
+  color: var(--origin-text);
+  font-family: var(--origin-font);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
 }
 
-.dark {
-  --background: var(--token-bg-background);
-  --foreground: var(--token-text-heading);
+html[data-theme='dark'] .origin,
+.origin[data-theme='dark'] {
+  /* Neutrals: pure grayscale (chroma 0) — Webstacks brand sits on neutral
+     surfaces, not a tinted canvas. Accent stays chromatic Supabase green. */
+  --origin-canvas: oklch(0.17 0 0);
+  --origin-surface: oklch(0.21 0 0);
+  --origin-surface-muted: oklch(0.24 0 0);
+  --origin-border: oklch(0.95 0 0 / 0.1);
+  --origin-border-strong: oklch(0.95 0 0 / 0.22);
+  --origin-text: oklch(0.95 0 0);
+  --origin-text-secondary: oklch(0.95 0 0 / 0.72);
+  --origin-text-muted: oklch(0.95 0 0 / 0.5);
+  /* Webstacks brand blue — #235FF6 on webstacks.com, slightly brightened
+     for dark-surface legibility. */
+  --origin-accent: oklch(0.65 0.22 263);
+  --origin-accent-soft: oklch(0.65 0.22 263 / 0.18);
+  --origin-shadow: 0 12px 32px oklch(0 0 0 / 0.48);
 
-  --card: var(--token-bg-card);
-  --card-foreground: var(--token-text-heading);
+  --color-white: oklch(0.95 0 0);
+  --color-black: oklch(0.17 0 0);
+  --color-neutral-50: oklch(0.21 0 0);
+  --color-neutral-100: oklch(0.24 0 0);
+  --color-neutral-200: oklch(0.28 0 0);
+  --color-neutral-500: oklch(0.6 0 0);
+  --color-neutral-700: oklch(0.75 0 0);
+  --color-neutral-900: oklch(0.88 0 0);
+  --color-alpha-black-5: oklch(0.95 0 0 / 0.05);
+  --color-alpha-black-10: oklch(0.95 0 0 / 0.08);
+  --color-alpha-black-40: oklch(0 0 0 / 0.5);
 
-  --popover: var(--token-bg-card);
-  --popover-foreground: var(--token-text-heading);
-
-  --primary: var(--token-bg-button-primary);
-  --primary-foreground: var(--token-text-button);
-
-  --secondary: var(--token-bg-secondary-background);
-  --secondary-foreground: var(--token-text-secondary-button);
-
-  --muted: var(--token-bg-muted);
-  --muted-foreground: var(--token-text-muted);
-
-  --accent: var(--token-bg-surface-elevated);
-  --accent-foreground: var(--token-text-heading);
-
-  --destructive: var(--color-error-400);
-  --destructive-foreground: var(--color-white);
-
-  --border: var(--token-border-subtle);
-  --input: var(--token-border-input);
-  --ring: var(--token-border-primary);
-
-  --chart-1: var(--color-blue-400);
-  --chart-2: var(--color-teal-300);
-  --chart-3: var(--color-mint-300);
-  --chart-4: var(--color-purple-400);
-  --chart-5: var(--color-orange-400);
-
-  --sidebar-background: var(--token-bg-background);
-  --sidebar-foreground: var(--token-text-body);
-  --sidebar-primary: var(--token-bg-button-primary);
-  --sidebar-primary-foreground: var(--token-text-button);
-  --sidebar-accent: var(--token-bg-surface-elevated);
-  --sidebar-accent-foreground: var(--token-text-heading);
-  --sidebar-border: var(--token-border-subtle);
-  --sidebar-ring: var(--token-border-primary);
+  color-scheme: dark;
 }
+

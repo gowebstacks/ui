@@ -1,138 +1,113 @@
 # @webstacks/ui
 
-A React implementation of the Webstacks Design System — built on [Radix UI](https://www.radix-ui.com), [Tailwind CSS](https://tailwindcss.com), and [shadcn/ui](https://ui.shadcn.com).
+Webstacks product UI: the Origin design system, tokens, and reusable primitives. Components are styled with plain CSS (`origin-*` classes) and do not require Tailwind.
 
-## Getting started
-
-To install `@webstacks/ui` in your project, run the following command:
+## Install
 
 ```bash
 npm install @webstacks/ui
 ```
 
-If you prefer Yarn or pnpm:
+Peer dependencies: `react >= 18` and `react-dom >= 18`.
 
-```bash
-yarn add @webstacks/ui
-# or
-pnpm add @webstacks/ui
+## Styles and fonts
+
+Import the stylesheet once at the app root. It loads Saans, TT Interphases Pro Mono, design tokens, and primitive styles:
+
+```ts
+import "@webstacks/ui/styles.css";
 ```
 
-This package includes:
+You can also import the pieces separately:
 
-- **Components** — all UI primitives and layout components
-- **Design tokens** — color primitives, semantic tokens, and shadcn variable bridge
-- **Fonts** — Saans and TT Interphases Pro Mono font files and `@font-face` declarations
-- **Typography** — a full type scale with semantic font variables
-
-## Usage
-
-### 1. Add the theme to your CSS
-
-In your app's main CSS file (e.g. `index.css`), import Tailwind and the `@webstacks/ui` theme:
-
-```css
-@import "tailwindcss";
-@import "@webstacks/ui/theme";
+```ts
+import "@webstacks/ui/fonts.css";
+import "@webstacks/ui/tokens.css";
+import "@webstacks/ui/styles.css";
 ```
 
-This registers all design tokens, fonts, colors, and component classes with Tailwind v4 at build time. No other CSS imports are needed.
+`@webstacks/ui/styles.css` already includes fonts and tokens. Use the narrower entrypoints when the host app loads fonts itself (for example with `next/font`).
 
-### 2. Wrap your app with BaseStyles
+## Theme
 
-At the root of your application, wrap your content with `BaseStyles` to activate the design tokens at runtime:
+Wrap the tree in `ThemeProvider`. It stores `light` | `dark` | `system` in `localStorage` (default key `ws-theme`) and sets `html[data-theme]`. Light tokens live on `.origin`; dark tokens apply under `html[data-theme='dark'] .origin` or `.origin[data-theme='dark']`.
 
 ```tsx
-import { BaseStyles } from "@webstacks/ui";
+import { AppShell, ThemeProvider, getThemeInitScript } from "@webstacks/ui";
+import "@webstacks/ui/styles.css";
 
-function RootLayout({ children }) {
-  return <BaseStyles>{children}</BaseStyles>;
-}
-```
+// Optional: prevent a light-mode flash before hydration
+// <script dangerouslySetInnerHTML={{ __html: getThemeInitScript() }} />
 
-### 3. Use components
-
-```tsx
-import { Button, Heading, Section } from "@webstacks/ui";
-
-function App() {
+export function Root({ children }) {
   return (
-    <Section paddingBlockStart="spacious" paddingBlockEnd="spacious">
-      <Heading as="h1" size="display">Hello world</Heading>
-      <Button>Get Started</Button>
-    </Section>
+    <ThemeProvider storageKey="ws-theme">
+      <AppShell rail={null}>{children}</AppShell>
+    </ThemeProvider>
   );
 }
 ```
 
-### Color mode
+Origin can keep its existing key by passing `storageKey="ws-origin-theme"`.
 
-`BaseStyles` accepts a `colorMode` prop to control light/dark theming:
+## Links
+
+Internal links default to `<a>`. Next.js apps can pass `next/link` through `LinkProvider`, `AppShell`, or a `linkComponent` prop:
 
 ```tsx
-// Force light mode (default)
-<BaseStyles colorMode="light">
+import Link from "next/link";
+import { AppShell, LinkProvider } from "@webstacks/ui";
 
-// Force dark mode
-<BaseStyles colorMode="dark">
-
-// Follow system preference
-<BaseStyles colorMode="auto">
+<LinkProvider component={Link}>
+  <AppShell rail={rail} linkComponent={Link}>
+    {children}
+  </AppShell>
+</LinkProvider>
 ```
 
 ## Components
 
-### Layout
+```tsx
+import {
+  Button,
+  DataTable,
+  Input,
+  Modal,
+  Panel,
+  ThemeProvider,
+} from "@webstacks/ui";
 
-- **Box** — versatile layout primitive with padding, margin, background, border, and border-radius props
-- **Grid** / **GridColumn** — 12-column grid with responsive columns and gap control
-- **Stack** — one-dimensional flex layout with direction, gap, alignment, and justification
-
-### Typography
-
-- **Heading** — semantic heading component (h1–h6) with size, weight, stretch, and letter-spacing variants
-- **Text** — body text component with size (100–700), variant, weight, and alignment
-
-### UI Primitives
-
-Accordion, Alert, AlertDialog, AspectRatio, Avatar, Badge, Breadcrumb, Button, Calendar, Card, Carousel, Chart, Checkbox, Collapsible, Command, ContextMenu, Dialog, Drawer, DropdownMenu, Form, HoverCard, Input, InputOTP, Label, Menubar, NavigationMenu, Pagination, Popover, Progress, RadioGroup, Resizable, ScrollArea, Select, Separator, Sheet, Sidebar, Skeleton, Slider, Sonner, Switch, Table, Tabs, Textarea, Toast, Toaster, Toggle, ToggleGroup, Tooltip
-
-## Hooks
-
-- `useToast` / `toast` — Toast notification system
-- `useIsMobile` — Mobile breakpoint detection
-- `useSidebar` — Sidebar state management
-- `useFormField` — Form field context
-
-## Utilities
-
-- `cn()` — Tailwind class merging utility (clsx + tailwind-merge)
-- `buttonVariants` / `badgeVariants` / `toggleVariants` / `boxVariants` / `headingVariants` / `textVariants` — CVA variant helpers
-
-## Development
-
-```bash
-# Install dependencies
-npm install
-
-# Build the library
-npm run build
-
-# Watch mode
-npm run dev
-
-# Preview all components
-npm run dev:preview
-
-# Type check
-npm run typecheck
+<Panel title="Account">
+  <Input id="email" label="Email" value={email} onChange={setEmail} />
+  <Button label="Save" variant="primary" />
+</Panel>
 ```
 
-## Publishing
+Exported primitives:
+
+- Actions: `Button`, `IconButton`, `SplitButton`, `TextLink`, `ActionMenu`
+- Forms: `Form`, `Input`, `Select`, `CellSelect`, `Checkbox`, `Switch`
+- Feedback: `Tooltip`, `InfoTip`, `Pill`, `StatusTag`, `Progress`, `Skeleton`, `EmptyState`, `Modal`
+- Layout: `Panel`, `Split`, `Stack`, `Stat`, `ListRow`, `SegmentedControl`, `Tabs`
+- Data: `DataTable`
+- Shell: `AppShell`, `AppBody`, `IconRail`, `TopBar`, `Breadcrumbs`, `LogoMark`
+- Theme / routing: `ThemeProvider`, `useTheme`, `LinkProvider`, `useOriginPortalContainer`
+
+`LogoMark` accepts `src`, `lightSrc`, `darkSrc`, or a `children` slot. `IconRail` accepts an `aria-label` via `label` (default `"Webstacks"`).
+
+Radix overlays portal into `.origin`. Keep `AppShell` (or another `.origin` wrapper) mounted so menus and tooltips inherit theme tokens.
+
+## Migrating from 0.5.x
+
+`1.0.0` replaces the Tailwind/shadcn library. Component names and props changed (`Button` now takes `label`, theming uses `ThemeProvider` + `data-theme`, and CSS is imported from `@webstacks/ui/styles.css`). Apps still on `0.5.x` should stay on that major until they migrate.
+
+## Local development
 
 ```bash
-npm version patch  # or minor / major
-npm publish --access public
+npm install
+npm run build
+npm run typecheck
+npm run dev:preview
 ```
 
 ## License
