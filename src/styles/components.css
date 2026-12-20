@@ -1000,13 +1000,13 @@ html[data-theme='light'] .origin-tip-arrow {
   height: 4px;
   overflow: hidden;
   border-radius: 999px;
-  background: var(--color-neutral-100);
+  background: var(--origin-progress-track);
 }
 
 .origin-progress-bar {
   display: block;
   height: 100%;
-  background: var(--color-black);
+  background: var(--origin-text);
   transition: width 200ms ease;
 }
 
@@ -1017,7 +1017,7 @@ html[data-theme='light'] .origin-tip-arrow {
 
 .origin-progress-running {
   margin: 6px 0 0;
-  color: var(--color-black);
+  color: var(--origin-text);
   font-weight: 400;
 }
 
@@ -1571,7 +1571,7 @@ html[data-theme='light'] .origin-tip-arrow {
 .origin-skeleton {
   height: 12px;
   border-radius: 6px;
-  background: linear-gradient(90deg, var(--color-neutral-50) 25%, var(--color-neutral-100) 37%, var(--color-neutral-50) 63%);
+  background: linear-gradient(90deg, var(--origin-skeleton) 25%, var(--origin-skeleton-shine) 37%, var(--origin-skeleton) 63%);
   background-size: 400% 100%;
   animation: origin-shimmer 1.4s ease infinite;
 }

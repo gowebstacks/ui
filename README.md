@@ -23,10 +23,10 @@ You can also import the pieces separately:
 ```ts
 import "@webstacks/ui/fonts.css";
 import "@webstacks/ui/tokens.css";
-import "@webstacks/ui/styles.css";
+import "@webstacks/ui/components.css";
 ```
 
-`@webstacks/ui/styles.css` already includes fonts and tokens. Use the narrower entrypoints when the host app loads fonts itself (for example with `next/font`).
+`@webstacks/ui/styles.css` already includes `fonts.css`, `tokens.css`, `components.css`, and a small document reset. Use the narrower entrypoints when the host app loads fonts itself (for example with `next/font`).
 
 ## Theme
 

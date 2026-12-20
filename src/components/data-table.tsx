@@ -638,7 +638,7 @@ export function DataTable<T>({
         {loading && rows.length === 0 ? <div className="origin-panel-body"><Skeleton lines={5} /></div> : (
           <table className={fullBleed ? 'origin-table is-grid' : 'origin-table'}>
             <caption className="sr-only">{caption}</caption>
-            <thead style={virtualized ? { position: 'sticky', top: 0, zIndex: 2, background: 'var(--origin-bg, #fff)' } : undefined}>
+            <thead style={virtualized ? { position: 'sticky', top: 0, zIndex: 2, background: 'var(--origin-bg, var(--origin-surface))' } : undefined}>
               <tr>
                 {showIndex ? (
                   <th scope="col" className={`origin-rownum${selectable ? ' origin-select-head' : ''}`} aria-label={selectable ? 'Select all' : 'Row'}>

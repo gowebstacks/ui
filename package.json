@@ -32,7 +32,6 @@
     "build": "tsup",
     "dev": "tsup --watch",
     "dev:preview": "vite dev/",
-    "lint": "eslint . --ext .ts,.tsx",
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf dist",
     "prepublishOnly": "npm run build"
