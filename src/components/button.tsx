@@ -17,9 +17,9 @@ const VARIANT_CLASS: Record<Variant, string> = {
   primary: "bg-action-primary text-inverse hover:bg-action-primary-hover",
   secondary: "bg-action-secondary text-on-dark hover:bg-action-secondary-hover",
   ghost: "bg-transparent text-secondary hover:bg-surface-elevated hover:text-primary",
-  success: "bg-success text-on-dark hover:bg-success/90",
-  warning: "bg-warning text-on-dark hover:bg-warning/90",
-  danger: "bg-error text-on-dark hover:bg-error/90",
+  success: "bg-green-700 text-on-dark hover:bg-green-800",
+  warning: "bg-amber-700 text-on-light hover:bg-amber-800",
+  danger: "bg-red-700 text-on-dark hover:bg-red-800",
 };
 
 function buttonClass(variant: Variant, size: Size, fullWidth: boolean): string {

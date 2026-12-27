@@ -3,9 +3,10 @@
 ## Design tokens
 
 `@webstacks/ui` uses a 3-tier token system: `src/styles/primitives.css`,
-`src/styles/semantic.css`, and `src/styles/tokens.json`. Style components with
-Tier 2 `@theme inline` utilities. Do not add `@utility` color wrappers or
-one-off section tokens.
+`src/styles/semantic.css`, and `src/styles/tokens.json`. Color families are
+theme-aware `100`–`1000` scales named Gray, Gray Alpha, Blue, Green, Amber,
+Red, and Violet. Style components with Tier 2 `@theme inline` utilities. Do
+not add `@utility` color wrappers or one-off section tokens.
 
 ## Commands
 

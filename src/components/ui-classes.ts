@@ -1,5 +1,5 @@
 export const btnBase =
-  "inline-flex items-center justify-center gap-1.5 rounded-pill border border-transparent font-sans text-sm font-normal leading-none no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center gap-1.5 rounded-full border border-transparent font-sans text-sm font-normal leading-none no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50";
 
 export const btnSizeMd = "h-9 px-4";
 export const btnSizeSm = "h-7 px-3 text-sm";

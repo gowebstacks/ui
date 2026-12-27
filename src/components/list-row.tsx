@@ -52,7 +52,7 @@ export function ListRow({
       {onToggle ? (
         <div className="flex items-center justify-end gap-2 px-4 pb-3">
           <button
-            className="inline-flex h-7 items-center justify-center rounded-pill border-0 bg-transparent px-3 font-sans text-sm font-normal text-secondary hover:bg-surface-elevated hover:text-primary"
+            className="inline-flex h-7 items-center justify-center rounded-full border-0 bg-transparent px-3 font-sans text-sm font-normal text-secondary hover:bg-surface-elevated hover:text-primary"
             type="button"
             aria-expanded={expanded}
             onClick={onToggle}

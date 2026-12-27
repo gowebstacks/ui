@@ -152,15 +152,16 @@ export function Select({
 }
 
 export type CellSelectOption = { id: string; label: string; tone?: CellSelectTone };
-export type CellSelectTone = "amber" | "blue" | "green" | "red" | "purple" | "neutral";
+export type CellSelectTone = "amber" | "blue" | "green" | "red" | "violet" | "purple" | "neutral";
 
 const CELL_TONE: Record<CellSelectTone, string> = {
-  amber: "border-warning/50 bg-warning-subtle text-warning",
-  blue: "border-focus/50 bg-accent-subtle text-accent",
-  green: "border-success/50 bg-success-subtle text-success",
-  red: "border-error/50 bg-error-subtle text-error",
-  purple: "border-violet/50 bg-violet-subtle text-violet",
-  neutral: "border-subtle bg-transparent text-secondary",
+  amber: "border-amber-400 bg-amber-100 text-amber-1000",
+  blue: "border-blue-400 bg-blue-100 text-blue-1000",
+  green: "border-green-400 bg-green-100 text-green-1000",
+  red: "border-red-400 bg-red-100 text-red-1000",
+  violet: "border-violet-400 bg-violet-100 text-violet-1000",
+  purple: "border-violet-400 bg-violet-100 text-violet-1000",
+  neutral: "border-gray-400 bg-gray-100 text-gray-1000",
 };
 
 export const CellSelect = memo(function CellSelect({
@@ -200,7 +201,7 @@ export const CellSelect = memo(function CellSelect({
         <span className="inline-flex min-w-0 items-center gap-2">
           <RadixSelect.Value>
             {selected?.tone ? (
-              <span className={`inline-flex items-center rounded-pill border px-2 py-0.5 text-xs font-normal ${CELL_TONE[selected.tone]}`}>
+              <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-normal ${CELL_TONE[selected.tone]}`}>
                 {selected.label}
               </span>
             ) : (
@@ -239,7 +240,7 @@ export const CellSelect = memo(function CellSelect({
               >
                 <span className="inline-flex min-w-0 items-center gap-2">
                   {option.tone ? (
-                    <span className={`inline-flex items-center rounded-pill border px-2 py-0.5 text-xs font-normal ${CELL_TONE[option.tone]}`}>
+                    <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-normal ${CELL_TONE[option.tone]}`}>
                       <RadixSelect.ItemText>{option.label}</RadixSelect.ItemText>
                     </span>
                   ) : (

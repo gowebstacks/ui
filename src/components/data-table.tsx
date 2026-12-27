@@ -86,17 +86,17 @@ const OPERATOR_LABEL: Record<Operator, string> = Object.fromEntries(
 ) as Record<Operator, string>
 
 const PILL: Record<string, { tone: PillTone; label: string }> = {
-  done: { tone: 'success', label: 'Done' },
-  running: { tone: 'info', label: 'Running' },
-  failed: { tone: 'danger', label: 'Failed' },
+  done: { tone: 'green', label: 'Done' },
+  running: { tone: 'blue', label: 'Running' },
+  failed: { tone: 'red', label: 'Failed' },
   queued: { tone: 'neutral', label: 'Queued' },
-  critical: { tone: 'danger', label: 'Critical' },
-  attention: { tone: 'warning', label: 'Attention' },
-  plan: { tone: 'info', label: 'Plan' },
-  new: { tone: 'info', label: 'New' },
-  changed: { tone: 'warning', label: 'Changed' },
+  critical: { tone: 'red', label: 'Critical' },
+  attention: { tone: 'amber', label: 'Attention' },
+  plan: { tone: 'blue', label: 'Plan' },
+  new: { tone: 'blue', label: 'New' },
+  changed: { tone: 'amber', label: 'Changed' },
   unchanged: { tone: 'neutral', label: 'Unchanged' },
-  clear: { tone: 'success', label: 'No gap' },
+  clear: { tone: 'green', label: 'No gap' },
 }
 
 export function DataTable<T>({
@@ -608,7 +608,7 @@ export function DataTable<T>({
               <button
                 key={action.id}
                 type="button"
-                className={`inline-flex items-center gap-1.5 rounded-pill border px-2.5 py-1 font-sans text-xs font-normal ${action.variant === 'danger' ? 'border-error/40 bg-surface text-error hover:bg-error-subtle' : 'border-subtle bg-surface text-primary hover:border-default hover:bg-surface-elevated'}`}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-sans text-xs font-normal ${action.variant === 'danger' ? 'border-error/40 bg-surface text-error hover:bg-error-subtle' : 'border-subtle bg-surface text-primary hover:border-default hover:bg-surface-elevated'}`}
                 onClick={() => action.onClick(new Set(effectiveSelected))}
               >
                 {action.icon ? <span className="inline-flex" aria-hidden>{action.icon}</span> : null}
@@ -1154,10 +1154,10 @@ function RowsPopover({
         />
       </label>
       <div className="flex justify-end gap-1.5 px-2 pt-1.5 pb-0.5">
-        <button type="button" className="inline-flex items-center gap-1.5 rounded-pill border border-subtle bg-surface px-2.5 py-1.5 font-sans text-[13px] text-primary hover:bg-surface-elevated" onClick={onShowAll}>
+        <button type="button" className="inline-flex items-center gap-1.5 rounded-full border border-subtle bg-surface px-2.5 py-1.5 font-sans text-[13px] text-primary hover:bg-surface-elevated" onClick={onShowAll}>
           Show all rows
         </button>
-        <button type="button" className="inline-flex items-center gap-1.5 rounded-pill border border-transparent bg-action-primary px-2.5 py-1.5 font-sans text-[13px] text-inverse hover:bg-action-primary-hover" onClick={save}>
+        <button type="button" className="inline-flex items-center gap-1.5 rounded-full border border-transparent bg-action-primary px-2.5 py-1.5 font-sans text-[13px] text-inverse hover:bg-action-primary-hover" onClick={save}>
           Save changes
         </button>
       </div>

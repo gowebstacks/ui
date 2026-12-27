@@ -16,7 +16,7 @@ export function SegmentedControl<T extends string>({
   onChange: (id: T) => void;
 }) {
   return (
-    <div className="inline-flex items-center gap-0.5 rounded-pill border border-subtle bg-surface p-0.5" role="radiogroup" aria-label={label}>
+    <div className="inline-flex items-center gap-0.5 rounded-full border border-subtle bg-surface p-0.5" role="radiogroup" aria-label={label}>
       {options.map((option) => {
         const selected = value === option.id;
         return (
@@ -26,7 +26,7 @@ export function SegmentedControl<T extends string>({
             role="radio"
             aria-checked={selected}
             aria-label={option.icon ? option.label : undefined}
-            className={`h-[26px] rounded-pill border-0 px-2.5 font-sans text-sm font-normal ${option.icon ? "inline-flex w-[26px] items-center justify-center px-0" : ""} ${selected ? "bg-surface-elevated text-primary shadow-sm" : "bg-transparent text-secondary"}`}
+            className={`h-[26px] rounded-full border-0 px-2.5 font-sans text-sm font-normal ${option.icon ? "inline-flex w-[26px] items-center justify-center px-0" : ""} ${selected ? "bg-surface-elevated text-primary shadow-sm" : "bg-transparent text-secondary"}`}
             onClick={() => onChange(option.id)}
           >
             {option.icon ?? option.label}

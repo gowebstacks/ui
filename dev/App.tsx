@@ -157,7 +157,7 @@ function PreviewShell() {
                 note="Canonical 3-tier tokens, light and dark."
                 checked={choice}
                 onCheck={() => setChoice((value) => !value)}
-                status={<StatusTag tone="success">Ready</StatusTag>}
+                status={<StatusTag tone="green">Ready</StatusTag>}
                 expanded
                 onToggle={() => {}}
                 detail={{ summary: "Tokens live in primitives.css and semantic.css.", facts: [{ label: "Format", value: "DTCG" }] }}
@@ -168,7 +168,7 @@ function PreviewShell() {
           <Panel
             title="Buttons and links"
             description="Pill buttons, boxed fields, and sentence-case labels."
-            trailing={<Pill tone="brand">v1.0.0</Pill>}
+            trailing={<Pill tone="blue">v1.0.0</Pill>}
             action={
               <>
                 <Button label="Save" variant="primary" />
@@ -246,7 +246,7 @@ function PreviewShell() {
           </Panel>
         </Split>
 
-        <Panel title="Progress and loading" trailing={<StatusTag tone="info">Running</StatusTag>}>
+        <Panel title="Progress and loading" trailing={<StatusTag tone="blue">Running</StatusTag>}>
           <Progress value={62} max={100} label="Crawl progress" detail="62 of 100 pages" running="https://example.com/docs" />
           <Skeleton lines={3} />
         </Panel>

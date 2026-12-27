@@ -1,6 +1,6 @@
 # @webstacks/ui
 
-Webstacks product UI: canonical 3-tier design tokens and reusable primitives. Components are styled with Tailwind CSS v4 utilities that resolve to Tier 2 semantic tokens.
+Webstacks product UI: canonical 3-tier design tokens and reusable primitives. Components are styled with Tailwind CSS v4 utilities that resolve to Tier 2 semantic tokens. Color families are theme-aware `100`–`1000` scales: Gray, Gray Alpha, Blue, Green, Amber, Red, and Violet.
 
 ## Install
 

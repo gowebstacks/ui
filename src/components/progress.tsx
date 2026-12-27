@@ -17,7 +17,7 @@ export function Progress({
   return (
     <div aria-live="polite">
       <div
-        className="h-1 overflow-hidden rounded-pill bg-[var(--line-default)]"
+        className="h-1 overflow-hidden rounded-full bg-[var(--line-default)]"
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={max}
