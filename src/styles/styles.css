@@ -1,4 +1,11 @@
+@import "tailwindcss";
 @import "./fonts.css";
-@import "./tokens.css";
-@import "./components.css";
+@import "./primitives.css";
+@import "./semantic.css";
 @import "./base.css";
+
+@source "../components";
+@source "../../dev";
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));

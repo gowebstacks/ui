@@ -18,6 +18,8 @@
           var h = document.documentElement;
           h.dataset.theme = t;
           h.style.colorScheme = t;
+          h.classList.remove("light", "dark");
+          h.classList.add(t);
         } catch (e) {}
       })();
     </script>

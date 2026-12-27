@@ -3,9 +3,7 @@ import {
   Boxes,
   FolderKanban,
   LayoutDashboard,
-  Moon,
   Settings,
-  Sun,
   Users,
 } from "lucide-react";
 
@@ -113,8 +111,8 @@ function PreviewShell() {
               label="Theme"
               value={preference === "system" ? effective : preference}
               options={[
-                { id: "light", label: "Light", icon: <Sun size={14} strokeWidth={1.75} /> },
-                { id: "dark", label: "Dark", icon: <Moon size={14} strokeWidth={1.75} /> },
+                { id: "light", label: "Light" },
+                { id: "dark", label: "Dark" },
               ]}
               onChange={(id) => setPreference(id)}
             />
@@ -151,25 +149,25 @@ function PreviewShell() {
                   { id: "team", label: "Team", href: "#team" },
                 ]}
               />
-              <h2 className="origin-panel-title">Checklist</h2>
-              <p className="origin-panel-copy">Reusable list rows, pills, and status tags.</p>
+              <h2 className="m-0 px-3 pt-3 font-sans text-sm font-normal text-primary">Checklist</h2>
+              <p className="m-0 px-3 font-sans text-sm font-normal text-secondary">Reusable list rows, pills, and status tags.</p>
               <ListRow
                 id="choice-1"
                 title="Ship design tokens"
-                note="Keep Origin's oklch palette and spacing."
+                note="Canonical 3-tier tokens, light and dark."
                 checked={choice}
                 onCheck={() => setChoice((value) => !value)}
                 status={<StatusTag tone="success">Ready</StatusTag>}
                 expanded
                 onToggle={() => {}}
-                detail={{ summary: "Tokens stay in plain CSS.", facts: [{ label: "Format", value: "oklch" }] }}
+                detail={{ summary: "Tokens live in primitives.css and semantic.css.", facts: [{ label: "Format", value: "DTCG" }] }}
               />
             </>
           }
         >
           <Panel
             title="Buttons and links"
-            description="Primary, secondary, ghost, and split actions from the Origin kit."
+            description="Pill buttons, boxed fields, and sentence-case labels."
             trailing={<Pill tone="brand">v1.0.0</Pill>}
             action={
               <>
@@ -178,7 +176,7 @@ function PreviewShell() {
               </>
             }
           >
-            <div className="origin-actions">
+            <div className="flex flex-wrap items-center gap-1.5">
               <Button label="Primary" variant="primary" />
               <Button label="Secondary" variant="secondary" />
               <Button label="Ghost" variant="ghost" />
@@ -221,7 +219,7 @@ function PreviewShell() {
                 <Checkbox id="terms" checked={checked} onChange={() => setChecked((value) => !value)} label="Accept terms" />
                 <Switch checked={notify} onCheckedChange={setNotify} label="Email notifications" />
                 <div>
-                  <span className="origin-label">Cell select</span>
+                  <span className="font-sans text-sm font-normal text-secondary">Cell select</span>
                   <CellSelect
                     ariaLabel="Status"
                     value={cell}
@@ -280,7 +278,7 @@ function PreviewShell() {
         footnote="Press Escape to close."
         onClose={() => setModalOpen(false)}
       >
-        <div className="origin-actions">
+        <div className="flex items-center gap-1.5">
           <Button label="Confirm" variant="primary" onClick={() => setModalOpen(false)} />
           <Button label="Cancel" variant="ghost" onClick={() => setModalOpen(false)} />
         </div>

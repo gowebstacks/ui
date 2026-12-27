@@ -1,6 +1,6 @@
 # @webstacks/ui
 
-Webstacks product UI: the Origin design system, tokens, and reusable primitives. Components are styled with plain CSS (`origin-*` classes) and do not require Tailwind.
+Webstacks product UI: canonical 3-tier design tokens and reusable primitives. Components are styled with Tailwind CSS v4 utilities that resolve to Tier 2 semantic tokens.
 
 ## Install
 
@@ -12,25 +12,27 @@ Peer dependencies: `react >= 18` and `react-dom >= 18`.
 
 ## Styles and fonts
 
-Import the stylesheet once at the app root. It loads Saans, TT Interphases Pro Mono, design tokens, and primitive styles:
+Import the compiled stylesheet once at the app root. It loads Saans, TT Interphases Mono, design tokens, Tailwind utilities used by the primitives, and a small document reset:
 
 ```ts
 import "@webstacks/ui/styles.css";
 ```
 
-You can also import the pieces separately:
+Token sources for Tailwind hosts:
 
 ```ts
 import "@webstacks/ui/fonts.css";
-import "@webstacks/ui/tokens.css";
-import "@webstacks/ui/components.css";
+import "@webstacks/ui/primitives.css";
+import "@webstacks/ui/semantic.css";
 ```
 
-`@webstacks/ui/styles.css` already includes `fonts.css`, `tokens.css`, `components.css`, and a small document reset. Use the narrower entrypoints when the host app loads fonts itself (for example with `next/font`).
+W3C DTCG export: `@webstacks/ui/tokens.json`.
+
+`@webstacks/ui/tokens.css` re-exports `primitives.css` and `semantic.css`.
 
 ## Theme
 
-Wrap the tree in `ThemeProvider`. It stores `light` | `dark` | `system` in `localStorage` (default key `ws-theme`) and sets `html[data-theme]`. Light tokens live on `.origin`; dark tokens apply under `html[data-theme='dark'] .origin` or `.origin[data-theme='dark']`.
+Wrap the tree in `ThemeProvider`. It stores `light` | `dark` | `system` in `localStorage` (default key `ws-theme`) and sets `html[data-theme]` plus the `light` / `dark` class. Semantic tokens live on `:root, .light`; `.dark` overrides them.
 
 ```tsx
 import { AppShell, ThemeProvider, getThemeInitScript } from "@webstacks/ui";
@@ -47,8 +49,6 @@ export function Root({ children }) {
   );
 }
 ```
-
-Origin can keep its existing key by passing `storageKey="ws-origin-theme"`.
 
 ## Links
 
@@ -93,13 +93,9 @@ Exported primitives:
 - Shell: `AppShell`, `AppBody`, `IconRail`, `TopBar`, `Breadcrumbs`, `LogoMark`
 - Theme / routing: `ThemeProvider`, `useTheme`, `LinkProvider`, `useOriginPortalContainer`
 
-`LogoMark` accepts `src`, `lightSrc`, `darkSrc`, or a `children` slot. `IconRail` accepts an `aria-label` via `label` (default `"Webstacks"`).
+`LogoMark` accepts `src`, `lightSrc`, `darkSrc`, or a `children` slot. The default mark is monochrome. `IconRail` accepts an `aria-label` via `label` (default `"Webstacks"`).
 
 Radix overlays portal into `.origin`. Keep `AppShell` (or another `.origin` wrapper) mounted so menus and tooltips inherit theme tokens.
-
-## Migrating from 0.5.x
-
-`1.0.0` replaces the Tailwind/shadcn library. Component names and props changed (`Button` now takes `label`, theming uses `ThemeProvider` + `data-theme`, and CSS is imported from `@webstacks/ui/styles.css`). Apps still on `0.5.x` should stay on that major until they migrate.
 
 ## Local development
 

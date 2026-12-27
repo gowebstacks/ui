@@ -1,14 +1,19 @@
-'use client'
+"use client";
 
-import type { FormEvent, ReactNode } from 'react'
-import * as RadixSelect from '@radix-ui/react-select'
-import { Check, ChevronDown, Eye, EyeOff, Search } from 'lucide-react'
-import { memo, useMemo, useState } from 'react'
+import type { FormEvent, ReactNode } from "react";
+import * as RadixSelect from "@radix-ui/react-select";
+import { Check, ChevronDown, Eye, EyeOff, Search } from "lucide-react";
+import { memo, useMemo, useState } from "react";
 
-import { useOriginPortalContainer } from './use-portal-container'
+import { useOriginPortalContainer } from "./use-portal-container";
+import { fieldInput, fieldLabel, fieldSelect } from "./ui-classes";
 
 export function Form({ onSubmit, children }: { onSubmit: (event: FormEvent) => void; children: ReactNode }) {
-  return <form className="origin-form" onSubmit={onSubmit}>{children}</form>
+  return (
+    <form className="flex flex-col gap-2.5" onSubmit={onSubmit}>
+      {children}
+    </form>
+  );
 }
 
 export function Input({
@@ -17,7 +22,7 @@ export function Input({
   value,
   onChange,
   placeholder,
-  type = 'text',
+  type = "text",
   autoComplete,
   inputMode,
   required = false,
@@ -25,30 +30,29 @@ export function Input({
   reveal = false,
   error,
 }: {
-  id: string
-  label: string
-  value: string
-  onChange: (value: string) => void
-  placeholder?: string
-  type?: 'text' | 'email' | 'url' | 'password'
-  autoComplete?: string
-  inputMode?: 'text' | 'url' | 'email'
-  required?: boolean
-  minLength?: number
-  /** Password-only: renders a show/hide eye toggle inside the input. */
-  reveal?: boolean
-  error?: string
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  type?: "text" | "email" | "url" | "password";
+  autoComplete?: string;
+  inputMode?: "text" | "url" | "email";
+  required?: boolean;
+  minLength?: number;
+  reveal?: boolean;
+  error?: string;
 }) {
-  const [revealed, setRevealed] = useState(false)
-  const effectiveType = type === 'password' && reveal && revealed ? 'text' : type
-  const showReveal = type === 'password' && reveal
+  const [revealed, setRevealed] = useState(false);
+  const effectiveType = type === "password" && reveal && revealed ? "text" : type;
+  const showReveal = type === "password" && reveal;
   return (
-    <label className="origin-field" htmlFor={id}>
-      <span className="origin-label">{label}</span>
-      <span className={showReveal ? 'origin-input-wrap' : undefined}>
+    <label className="flex flex-col gap-1.5" htmlFor={id}>
+      <span className={fieldLabel}>{label}</span>
+      <span className={showReveal ? "relative block w-full" : undefined}>
         <input
           id={id}
-          className={`origin-input${error ? ' is-error' : ''}`}
+          className={`${fieldInput}${error ? " border-error focus:border-error" : ""}${showReveal ? " pr-9" : ""}`}
           value={value}
           type={effectiveType}
           placeholder={placeholder}
@@ -61,8 +65,8 @@ export function Input({
         {showReveal ? (
           <button
             type="button"
-            className="origin-input-reveal"
-            aria-label={revealed ? 'Hide password' : 'Show password'}
+            className="absolute top-1/2 right-1.5 inline-flex size-[26px] -translate-y-1/2 items-center justify-center rounded-control border-0 bg-transparent text-muted hover:bg-surface-elevated hover:text-primary focus:outline-none"
+            aria-label={revealed ? "Hide password" : "Show password"}
             aria-pressed={revealed}
             onClick={() => setRevealed((v) => !v)}
           >
@@ -70,9 +74,13 @@ export function Input({
           </button>
         ) : null}
       </span>
-      {error ? <span className="origin-error" role="alert">{error}</span> : null}
+      {error ? (
+        <span className="m-0 font-sans text-xs font-normal text-error" role="alert">
+          {error}
+        </span>
+      ) : null}
     </label>
-  )
+  );
 }
 
 export function Select({
@@ -84,43 +92,53 @@ export function Select({
   options,
   placeholder,
 }: {
-  id: string
-  label: string
-  labelHidden?: boolean
-  value: string
-  onChange: (value: string) => void
-  options: { id: string; label: string; icon?: string }[]
-  placeholder?: string
+  id: string;
+  label: string;
+  labelHidden?: boolean;
+  value: string;
+  onChange: (value: string) => void;
+  options: { id: string; label: string; icon?: string }[];
+  placeholder?: string;
 }) {
-  const selected = options.find((option) => option.id === value)
-  const portalContainer = useOriginPortalContainer()
+  const selected = options.find((option) => option.id === value);
+  const portalContainer = useOriginPortalContainer();
   return (
-    <div className="origin-field">
-      <label className={`origin-label${labelHidden ? ' origin-sr-only' : ''}`} htmlFor={id}>{label}</label>
-      <RadixSelect.Root key={value ? 'has-value' : 'empty'} value={value || undefined} onValueChange={onChange}>
-        <RadixSelect.Trigger id={id} className="origin-dropdown-trigger" aria-label={label}>
-          <span className="origin-dropdown-value">
-            {selected?.icon ? <img className="origin-dropdown-icon" src={selected.icon} alt="" width={16} height={16} /> : null}
+    <div className="flex flex-col gap-1.5">
+      <label className={`${fieldLabel}${labelHidden ? " sr-only" : ""}`} htmlFor={id}>
+        {label}
+      </label>
+      <RadixSelect.Root key={value ? "has-value" : "empty"} value={value || undefined} onValueChange={onChange}>
+        <RadixSelect.Trigger id={id} className={fieldSelect} aria-label={label}>
+          <span className="inline-flex min-w-0 items-center gap-2">
+            {selected?.icon ? <img className="size-4 object-contain" src={selected.icon} alt="" width={16} height={16} /> : null}
             <RadixSelect.Value placeholder={placeholder} />
           </span>
-          <RadixSelect.Icon className="origin-dropdown-chevron">
+          <RadixSelect.Icon className="inline-flex text-muted">
             <ChevronDown size={16} strokeWidth={1.75} />
           </RadixSelect.Icon>
         </RadixSelect.Trigger>
         <RadixSelect.Portal container={portalContainer}>
           <RadixSelect.Content
-            className="origin-dropdown-content"
+            className="z-[60] min-w-[var(--radix-select-trigger-width)] max-h-[var(--radix-select-content-available-height)] overflow-hidden rounded-card border border-subtle bg-surface-elevated p-1 font-sans text-sm font-normal text-primary shadow-popover [animation:ui-dropdown-in_120ms_ease]"
             position="popper"
             sideOffset={4}
           >
-            <RadixSelect.Viewport className="origin-dropdown-viewport">
+            <RadixSelect.Viewport className="p-0.5">
               {options.map((option) => (
-                <RadixSelect.Item key={option.id} value={option.id} className="origin-dropdown-item">
-                  <span className="origin-dropdown-value">
-                    {option.icon ? <img className="origin-dropdown-icon" src={option.icon} alt="" width={16} height={16} /> : <span className="origin-dropdown-icon is-empty" aria-hidden />}
+                <RadixSelect.Item
+                  key={option.id}
+                  value={option.id}
+                  className="flex cursor-pointer items-center justify-between gap-2 rounded-control px-2.5 py-1.5 text-sm text-primary outline-none select-none data-[highlighted]:bg-surface-sunken"
+                >
+                  <span className="inline-flex min-w-0 items-center gap-2">
+                    {option.icon ? (
+                      <img className="size-4 object-contain" src={option.icon} alt="" width={16} height={16} />
+                    ) : (
+                      <span className="size-4" aria-hidden />
+                    )}
                     <RadixSelect.ItemText>{option.label}</RadixSelect.ItemText>
                   </span>
-                  <RadixSelect.ItemIndicator className="origin-dropdown-indicator">
+                  <RadixSelect.ItemIndicator className="inline-flex text-primary">
                     <Check size={14} strokeWidth={2} />
                   </RadixSelect.ItemIndicator>
                 </RadixSelect.Item>
@@ -130,15 +148,21 @@ export function Select({
         </RadixSelect.Portal>
       </RadixSelect.Root>
     </div>
-  )
+  );
 }
 
-export type CellSelectOption = { id: string; label: string; tone?: CellSelectTone }
-export type CellSelectTone = 'amber' | 'blue' | 'green' | 'red' | 'purple' | 'neutral'
+export type CellSelectOption = { id: string; label: string; tone?: CellSelectTone };
+export type CellSelectTone = "amber" | "blue" | "green" | "red" | "purple" | "neutral";
 
-/** Table-cell variant of Select — no label wrapper, same Radix styling. Accepts
- * a searchable flag that renders a search input over a filtered list, and an
- * optional tone per option that renders the label as a colored pill. */
+const CELL_TONE: Record<CellSelectTone, string> = {
+  amber: "border-warning/50 bg-warning-subtle text-warning",
+  blue: "border-focus/50 bg-accent-subtle text-accent",
+  green: "border-success/50 bg-success-subtle text-success",
+  red: "border-error/50 bg-error-subtle text-error",
+  purple: "border-violet/50 bg-violet-subtle text-violet",
+  neutral: "border-subtle bg-transparent text-secondary",
+};
+
 export const CellSelect = memo(function CellSelect({
   value,
   onChange,
@@ -146,50 +170,59 @@ export const CellSelect = memo(function CellSelect({
   ariaLabel,
   searchable = false,
 }: {
-  value: string
-  onChange: (value: string) => void
-  options: CellSelectOption[]
-  ariaLabel: string
-  searchable?: boolean
+  value: string;
+  onChange: (value: string) => void;
+  options: CellSelectOption[];
+  ariaLabel: string;
+  searchable?: boolean;
 }) {
-  const [query, setQuery] = useState('')
-  const selected = useMemo(() => options.find((option) => option.id === value), [options, value])
+  const [query, setQuery] = useState("");
+  const selected = useMemo(() => options.find((option) => option.id === value), [options, value]);
   const filtered = useMemo(() => {
-    if (!searchable) return options
-    const trimmed = query.trim().toLowerCase()
-    if (trimmed.length === 0) return options
-    return options.filter((option) => option.label.toLowerCase().includes(trimmed))
-  }, [options, query, searchable])
-  const portalContainer = useOriginPortalContainer()
+    if (!searchable) return options;
+    const trimmed = query.trim().toLowerCase();
+    if (trimmed.length === 0) return options;
+    return options.filter((option) => option.label.toLowerCase().includes(trimmed));
+  }, [options, query, searchable]);
+  const portalContainer = useOriginPortalContainer();
   return (
     <RadixSelect.Root
       value={value || undefined}
       onValueChange={onChange}
       onOpenChange={(open) => {
-        if (!open) setQuery('')
+        if (!open) setQuery("");
       }}
     >
-      <RadixSelect.Trigger className="origin-dropdown-trigger is-cell" aria-label={ariaLabel}>
-        <span className="origin-dropdown-value">
+      <RadixSelect.Trigger
+        className="inline-flex h-auto w-full min-w-0 items-center justify-between gap-2 rounded-control border border-transparent bg-transparent px-1.5 py-1 text-left font-sans text-sm font-normal text-primary hover:border-subtle focus:outline-none focus:border-focus data-[state=open]:border-focus data-[state=open]:bg-surface"
+        aria-label={ariaLabel}
+      >
+        <span className="inline-flex min-w-0 items-center gap-2">
           <RadixSelect.Value>
             {selected?.tone ? (
-              <span className={`origin-pill-option is-${selected.tone}`}>{selected.label}</span>
+              <span className={`inline-flex items-center rounded-pill border px-2 py-0.5 text-xs font-normal ${CELL_TONE[selected.tone]}`}>
+                {selected.label}
+              </span>
             ) : (
-              selected?.label ?? ''
+              (selected?.label ?? "")
             )}
           </RadixSelect.Value>
         </span>
-        <RadixSelect.Icon className="origin-dropdown-chevron">
+        <RadixSelect.Icon className="inline-flex text-muted">
           <ChevronDown size={14} strokeWidth={1.75} />
         </RadixSelect.Icon>
       </RadixSelect.Trigger>
       <RadixSelect.Portal container={portalContainer}>
-        <RadixSelect.Content className="origin-dropdown-content" position="popper" sideOffset={4}>
+        <RadixSelect.Content
+          className="z-[60] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-card border border-subtle bg-surface-elevated p-1 font-sans text-sm font-normal text-primary shadow-popover [animation:ui-dropdown-in_120ms_ease]"
+          position="popper"
+          sideOffset={4}
+        >
           {searchable ? (
-            <div className="origin-dropdown-search" onKeyDown={(event) => event.stopPropagation()}>
+            <div className="flex items-center gap-2 border-b border-subtle px-2.5 py-1.5 text-muted" onKeyDown={(event) => event.stopPropagation()}>
               <Search size={14} strokeWidth={1.75} aria-hidden />
               <input
-                className="origin-dropdown-search-input"
+                className="min-w-0 flex-1 border-0 bg-transparent font-sans text-sm text-primary outline-none focus:outline-none"
                 placeholder="Search..."
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
@@ -197,35 +230,37 @@ export const CellSelect = memo(function CellSelect({
               />
             </div>
           ) : null}
-          <RadixSelect.Viewport className="origin-dropdown-viewport">
+          <RadixSelect.Viewport className="p-0.5">
             {filtered.map((option) => (
-              <RadixSelect.Item key={option.id} value={option.id} className="origin-dropdown-item">
-                <span className="origin-dropdown-value">
+              <RadixSelect.Item
+                key={option.id}
+                value={option.id}
+                className="flex cursor-pointer items-center justify-between gap-2 rounded-control px-2.5 py-1.5 text-sm text-primary outline-none select-none data-[highlighted]:bg-surface-sunken"
+              >
+                <span className="inline-flex min-w-0 items-center gap-2">
                   {option.tone ? (
-                    <span className={`origin-pill-option is-${option.tone}`}>
+                    <span className={`inline-flex items-center rounded-pill border px-2 py-0.5 text-xs font-normal ${CELL_TONE[option.tone]}`}>
                       <RadixSelect.ItemText>{option.label}</RadixSelect.ItemText>
                     </span>
                   ) : (
                     <>
-                      <span className="origin-dropdown-icon is-empty" aria-hidden />
+                      <span className="size-4" aria-hidden />
                       <RadixSelect.ItemText>{option.label}</RadixSelect.ItemText>
                     </>
                   )}
                 </span>
-                <RadixSelect.ItemIndicator className="origin-dropdown-indicator">
+                <RadixSelect.ItemIndicator className="inline-flex text-primary">
                   <Check size={14} strokeWidth={2} />
                 </RadixSelect.ItemIndicator>
               </RadixSelect.Item>
             ))}
-            {filtered.length === 0 ? (
-              <div className="origin-dropdown-empty">No matches.</div>
-            ) : null}
+            {filtered.length === 0 ? <div className="px-3 py-2.5 text-center text-sm text-muted">No matches.</div> : null}
           </RadixSelect.Viewport>
         </RadixSelect.Content>
       </RadixSelect.Portal>
     </RadixSelect.Root>
-  )
-})
+  );
+});
 
 export function Checkbox({
   id,
@@ -233,17 +268,25 @@ export function Checkbox({
   onChange,
   label,
 }: {
-  id: string
-  checked: boolean
-  onChange: () => void
-  label?: string
+  id: string;
+  checked: boolean;
+  onChange: () => void;
+  label?: string;
 }) {
-  const input = <input id={id} className="origin-check-input" type="checkbox" checked={checked} onChange={onChange} />
-  if (!label) return input
+  const input = (
+    <input
+      id={id}
+      className="mt-0.5 size-3.5 shrink-0 accent-[var(--action-secondary)] focus:outline-none"
+      type="checkbox"
+      checked={checked}
+      onChange={onChange}
+    />
+  );
+  if (!label) return input;
   return (
-    <label className="origin-check" htmlFor={id}>
+    <label className="inline-flex items-start gap-2 font-sans text-sm font-normal text-primary" htmlFor={id}>
       {input}
       <span>{label}</span>
     </label>
-  )
+  );
 }

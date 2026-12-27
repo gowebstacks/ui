@@ -5,14 +5,6 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-function rewriteCssImports(source: string): string {
-  return source
-    .replaceAll('@import "./fonts.css";', '@import "./fonts.css";')
-    .replaceAll('@import "./tokens.css";', '@import "./tokens.css";')
-    .replaceAll('@import "./components.css";', '@import "./components.css";')
-    .replaceAll('@import "./base.css";', '@import "./base.css";');
-}
-
 export default defineConfig({
   entry: ["src/index.ts"],
   format: ["esm", "cjs"],
@@ -37,8 +29,20 @@ export default defineConfig({
     );
     writeFileSync(resolve(dist, "fonts.css"), fontsCss);
     writeFileSync(
+      resolve(dist, "primitives.css"),
+      readFileSync(resolve(__dirname, "src/styles/primitives.css"), "utf8"),
+    );
+    writeFileSync(
+      resolve(dist, "semantic.css"),
+      readFileSync(resolve(__dirname, "src/styles/semantic.css"), "utf8"),
+    );
+    writeFileSync(
       resolve(dist, "tokens.css"),
-      readFileSync(resolve(__dirname, "src/styles/tokens.css"), "utf8"),
+      '@import "./primitives.css";\n@import "./semantic.css";\n',
+    );
+    writeFileSync(
+      resolve(dist, "tokens.json"),
+      readFileSync(resolve(__dirname, "src/styles/tokens.json"), "utf8"),
     );
     writeFileSync(
       resolve(dist, "components.css"),
@@ -47,10 +51,6 @@ export default defineConfig({
     writeFileSync(
       resolve(dist, "base.css"),
       readFileSync(resolve(__dirname, "src/styles/base.css"), "utf8"),
-    );
-    writeFileSync(
-      resolve(dist, "styles.css"),
-      rewriteCssImports(readFileSync(resolve(__dirname, "src/styles/styles.css"), "utf8")),
     );
   },
 });

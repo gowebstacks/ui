@@ -1,0 +1,154 @@
+/* Tier 2 — semantic tokens. Light lives on :root/.light; .dark overrides. */
+
+:root,
+.light {
+  --surface-canvas: var(--color-white);
+  --surface-default: var(--color-neutral-50);
+  --surface-elevated: var(--color-neutral-100);
+  --surface-sunken: var(--color-neutral-150);
+  --surface-inverse: var(--color-black);
+  --surface-input: var(--color-white);
+  --surface-overlay: rgb(0 0 0 / 0.5);
+  --surface-accent-subtle: var(--color-blue-50);
+  --surface-dark: var(--color-neutral-900);
+
+  --fg-primary: var(--color-black);
+  --fg-secondary: var(--color-neutral-700);
+  --fg-muted: var(--color-neutral-600);
+  --fg-inverse: var(--color-white);
+  --fg-on-dark: var(--color-white);
+  --fg-on-light: var(--color-black);
+  --fg-accent: var(--color-blue-700);
+
+  --line-subtle: var(--color-neutral-200);
+  --line-default: var(--color-neutral-300);
+  --line-strong: var(--color-neutral-500);
+  --line-focus: var(--color-blue-600);
+  --line-success: var(--color-success-500);
+  --line-warning: var(--color-warning-500);
+  --line-error: var(--color-error-500);
+
+  --action-primary: var(--color-black);
+  --action-primary-hover: var(--color-neutral-900);
+  --action-secondary: var(--color-blue-700);
+  --action-secondary-hover: var(--color-blue-800);
+
+  --status-success: var(--color-success-700);
+  --status-success-subtle: var(--color-success-50);
+  --status-warning: var(--color-warning-700);
+  --status-warning-subtle: var(--color-warning-50);
+  --status-error: var(--color-error-700);
+  --status-error-subtle: var(--color-error-50);
+  --accent-violet: var(--color-violet-700);
+  --accent-violet-subtle: var(--color-violet-50);
+
+  --elev-popover: 0 8px 24px -4px rgb(0 0 0 / 0.08), 0 2px 6px -1px rgb(0 0 0 / 0.04);
+  --elev-modal: 0 20px 40px -8px rgb(0 0 0 / 0.14);
+}
+
+.dark {
+  --surface-canvas: var(--color-black);
+  --surface-default: var(--color-neutral-950);
+  --surface-elevated: var(--color-neutral-900);
+  --surface-sunken: var(--color-neutral-975);
+  --surface-inverse: var(--color-white);
+  --surface-input: var(--color-neutral-950);
+  --surface-overlay: rgb(0 0 0 / 0.65);
+  --surface-accent-subtle: var(--color-blue-950);
+  --surface-dark: var(--color-neutral-950);
+
+  --fg-primary: var(--color-white);
+  --fg-secondary: var(--color-neutral-300);
+  --fg-muted: var(--color-neutral-400);
+  --fg-inverse: var(--color-black);
+  --fg-on-dark: var(--color-white);
+  --fg-on-light: var(--color-black);
+  --fg-accent: var(--color-blue-400);
+
+  --line-subtle: var(--color-neutral-850);
+  --line-default: var(--color-neutral-800);
+  --line-strong: var(--color-neutral-500);
+  --line-focus: var(--color-blue-600);
+  --line-success: var(--color-success-600);
+  --line-warning: var(--color-warning-600);
+  --line-error: var(--color-error-600);
+
+  --action-primary: var(--color-white);
+  --action-primary-hover: var(--color-neutral-200);
+  --action-secondary: var(--color-blue-600);
+  --action-secondary-hover: var(--color-blue-700);
+
+  --status-success: var(--color-success-400);
+  --status-success-subtle: var(--color-success-950);
+  --status-warning: var(--color-warning-400);
+  --status-warning-subtle: var(--color-warning-950);
+  --status-error: var(--color-error-400);
+  --status-error-subtle: var(--color-error-950);
+  --accent-violet: var(--color-violet-400);
+  --accent-violet-subtle: var(--color-violet-950);
+
+  --elev-popover: 0 12px 32px -4px rgb(0 0 0 / 0.55);
+  --elev-modal: 0 24px 48px -8px rgb(0 0 0 / 0.72);
+}
+
+@theme inline {
+  --background-color-canvas: var(--surface-canvas);
+  --background-color-surface: var(--surface-default);
+  --background-color-surface-elevated: var(--surface-elevated);
+  --background-color-surface-sunken: var(--surface-sunken);
+  --background-color-surface-inverse: var(--surface-inverse);
+  --background-color-inverse: var(--surface-inverse);
+  --background-color-input: var(--surface-input);
+  --background-color-overlay: var(--surface-overlay);
+  --background-color-accent-subtle: var(--surface-accent-subtle);
+  --background-color-surface-dark: var(--surface-dark);
+  --background-color-action-primary: var(--action-primary);
+  --background-color-action-primary-hover: var(--action-primary-hover);
+  --background-color-action-secondary: var(--action-secondary);
+  --background-color-action-secondary-hover: var(--action-secondary-hover);
+  --background-color-primary: var(--fg-primary);
+  --background-color-muted: var(--fg-muted);
+  --background-color-on-dark: var(--fg-on-dark);
+  --background-color-accent: var(--fg-accent);
+  --background-color-success: var(--status-success);
+  --background-color-warning: var(--status-warning);
+  --background-color-error: var(--status-error);
+  --background-color-violet: var(--accent-violet);
+  --background-color-success-subtle: var(--status-success-subtle);
+  --background-color-warning-subtle: var(--status-warning-subtle);
+  --background-color-error-subtle: var(--status-error-subtle);
+  --background-color-violet-subtle: var(--accent-violet-subtle);
+
+  --text-color-primary: var(--fg-primary);
+  --text-color-secondary: var(--fg-secondary);
+  --text-color-muted: var(--fg-muted);
+  --text-color-inverse: var(--fg-inverse);
+  --text-color-on-dark: var(--fg-on-dark);
+  --text-color-on-light: var(--fg-on-light);
+  --text-color-accent: var(--fg-accent);
+  --text-color-success: var(--status-success);
+  --text-color-warning: var(--status-warning);
+  --text-color-error: var(--status-error);
+  --text-color-violet: var(--accent-violet);
+
+  --border-color-subtle: var(--line-subtle);
+  --border-color-default: var(--line-default);
+  --border-color-strong: var(--line-strong);
+  --border-color-inverse: var(--surface-inverse);
+  --border-color-focus: var(--line-focus);
+  --border-color-success: var(--line-success);
+  --border-color-warning: var(--line-warning);
+  --border-color-error: var(--line-error);
+  --border-color-violet: var(--accent-violet);
+
+  --outline-color-primary: var(--fg-primary);
+  --outline-color-focus: var(--line-focus);
+  --outline-color-accent: var(--fg-accent);
+  --ring-color-subtle: var(--line-subtle);
+
+  --fill-inverse: var(--fg-inverse);
+  --fill-surface-dark: var(--surface-dark);
+  --stroke-inverse: var(--fg-inverse);
+  --shadow-popover: var(--elev-popover);
+  --shadow-modal: var(--elev-modal);
+}
