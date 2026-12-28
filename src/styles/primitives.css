@@ -1,0 +1,26 @@
+/* Tier 1 — raw palette reference, radius, and typography.
+ * Theme-aware 100–1000 scales live in semantic.css.
+ */
+:root {
+  --palette-white: #ffffff;
+  --palette-black: #000000;
+}
+
+@theme static {
+  --color-*: initial;
+  --color-current: currentColor;
+  --color-transparent: transparent;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --font-sans: "Saans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "TT Interphases Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-weight-normal: 400;
+  --default-font-family: var(--font-sans);
+  --default-font-weight: 400;
+
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-sheet: 1rem;
+  --radius-pill: 9999px;
+}

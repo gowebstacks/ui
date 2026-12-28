@@ -6,29 +6,33 @@ export function Progress({
   running,
   error,
 }: {
-  value: number
-  max: number
-  label?: string
-  detail?: string
-  running?: string
-  error?: string
+  value: number;
+  max: number;
+  label?: string;
+  detail?: string;
+  running?: string;
+  error?: string;
 }) {
-  const width = max === 0 ? 0 : Math.min(100, (value / max) * 100)
+  const width = max === 0 ? 0 : Math.min(100, (value / max) * 100);
   return (
     <div aria-live="polite">
       <div
-        className="origin-progress-track"
+        className="h-1 overflow-hidden rounded-full bg-[var(--line-default)]"
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={max}
         aria-valuenow={value}
         aria-label={label}
       >
-        <span className="origin-progress-bar" style={{ width: `${width}%` }} />
+        <span className="ui-progress-bar block h-full bg-[var(--fg-primary)] transition-[width] duration-200" style={{ width: `${width}%` }} />
       </div>
-      {running ? <p className="origin-progress-running">Running: {running}</p> : null}
-      {detail ? <p className="origin-progress-copy">{detail}</p> : null}
-      {error ? <p className="origin-error">{error}</p> : null}
+      {running ? <p className="mt-1.5 mb-0 font-sans text-sm font-normal text-primary">Running: {running}</p> : null}
+      {detail ? <p className="mt-1.5 mb-0 font-sans text-sm font-normal text-secondary">{detail}</p> : null}
+      {error ? (
+        <p className="mt-1.5 mb-0 font-sans text-xs font-normal text-error" role="alert">
+          {error}
+        </p>
+      ) : null}
     </div>
-  )
+  );
 }

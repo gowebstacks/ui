@@ -39,7 +39,7 @@ function readSystemTheme(): EffectiveTheme {
 }
 
 export function getThemeInitScript(storageKey: string = DEFAULT_THEME_STORAGE_KEY): string {
-  return `(function(){try{var k=${JSON.stringify(storageKey)};var p=localStorage.getItem(k);var t=(p==='light'||p==='dark')?p:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var h=document.documentElement;h.dataset.theme=t;h.style.colorScheme=t;}catch(e){}})();`;
+  return `(function(){try{var k=${JSON.stringify(storageKey)};var p=localStorage.getItem(k);var t=(p==='light'||p==='dark')?p:(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');var h=document.documentElement;h.dataset.theme=t;h.style.colorScheme=t;h.classList.remove('light','dark');h.classList.add(t);}catch(e){}})();`;
 }
 
 export function ThemeProvider({
@@ -86,6 +86,8 @@ export function ThemeProvider({
     const root = document.documentElement;
     root.dataset.theme = effective;
     root.style.colorScheme = effective;
+    root.classList.remove("light", "dark");
+    root.classList.add(effective);
   }, [effective, hydrated]);
 
   return (

@@ -86,17 +86,17 @@ const OPERATOR_LABEL: Record<Operator, string> = Object.fromEntries(
 ) as Record<Operator, string>
 
 const PILL: Record<string, { tone: PillTone; label: string }> = {
-  done: { tone: 'success', label: 'Done' },
-  running: { tone: 'info', label: 'Running' },
-  failed: { tone: 'danger', label: 'Failed' },
+  done: { tone: 'green', label: 'Done' },
+  running: { tone: 'blue', label: 'Running' },
+  failed: { tone: 'red', label: 'Failed' },
   queued: { tone: 'neutral', label: 'Queued' },
-  critical: { tone: 'danger', label: 'Critical' },
-  attention: { tone: 'warning', label: 'Attention' },
-  plan: { tone: 'info', label: 'Plan' },
-  new: { tone: 'info', label: 'New' },
-  changed: { tone: 'warning', label: 'Changed' },
+  critical: { tone: 'red', label: 'Critical' },
+  attention: { tone: 'amber', label: 'Attention' },
+  plan: { tone: 'blue', label: 'Plan' },
+  new: { tone: 'blue', label: 'New' },
+  changed: { tone: 'amber', label: 'Changed' },
   unchanged: { tone: 'neutral', label: 'Unchanged' },
-  clear: { tone: 'success', label: 'No gap' },
+  clear: { tone: 'green', label: 'No gap' },
 }
 
 export function DataTable<T>({
@@ -241,7 +241,7 @@ export function DataTable<T>({
       if (popoverRef.current.contains(event.target as Node)) return
       // Clicks on the control button that opens a popover are handled by that button's onClick
       const target = event.target as HTMLElement
-      if (target.closest('.origin-control-btn')) return
+      if (target.closest('[data-table-control]')) return
       setOpenPopover(null)
     }
     document.addEventListener('mousedown', onDown)
@@ -470,7 +470,7 @@ export function DataTable<T>({
   }, [someSelected])
 
   return (
-    <div className={fullBleed ? 'origin-table-outer is-fullbleed' : 'origin-table-outer'}>
+    <div className={fullBleed ? 'flex flex-col gap-2 -mx-5' : 'flex flex-col gap-2'}>
       {hoverPreview && portalContainer
         ? createPortal(
             <CellHoverCard rect={hoverPreview.rect} onEnter={openHover} onLeave={scheduleHoverClose}>
@@ -480,8 +480,8 @@ export function DataTable<T>({
           )
         : null}
       {enableToolbarControls ? (
-        <div className="origin-toolbar is-left">
-          <div className="origin-toolbar-controls" ref={popoverRef}>
+        <div className="flex flex-wrap items-center justify-start gap-2">
+          <div className="relative flex flex-wrap items-center gap-0.5" ref={popoverRef}>
             <ControlButton
               icon={<LayoutList size={14} strokeWidth={1.75} />}
               label={viewName}
@@ -583,10 +583,10 @@ export function DataTable<T>({
               <SearchPopover query={searchQuery} onChange={setSearchQuery} />
             ) : null}
           </div>
-          {toolbar ? <div className="origin-toolbar-actions">{toolbar}</div> : null}
+          {toolbar ? <div className="ml-auto flex items-center gap-2">{toolbar}</div> : null}
         </div>
       ) : toolbar ? (
-        <div className={`origin-toolbar${toolbarAlign === 'left' ? ' is-left' : toolbarAlign === 'right' ? ' is-right' : ''}`}>{toolbar}</div>
+        <div className={`mb-2 flex flex-wrap items-center gap-2 ${toolbarAlign === 'left' ? 'justify-start' : toolbarAlign === 'right' ? 'justify-end' : 'justify-between'}`}>{toolbar}</div>
       ) : null}
       {rules.length > 0 ? (
         <FilterBar
@@ -599,26 +599,26 @@ export function DataTable<T>({
         />
       ) : null}
       {selectable && bulkActions && bulkActions.length > 0 && effectiveSelected.size > 0 ? (
-        <div className="origin-bulk-bar" role="toolbar" aria-label="Bulk actions">
-          <span className="origin-bulk-bar-count">
+        <div className="mb-2 flex items-center gap-2.5 rounded-card border border-focus bg-accent-subtle px-3 py-1.5 text-xs" role="toolbar" aria-label="Bulk actions">
+          <span className="font-sans text-xs font-normal text-primary">
             {effectiveSelected.size} selected
           </span>
-          <div className="origin-bulk-bar-actions">
+          <div className="ml-auto inline-flex items-center gap-1.5">
             {bulkActions.map((action) => (
               <button
                 key={action.id}
                 type="button"
-                className={`origin-bulk-bar-btn${action.variant === 'danger' ? ' is-danger' : ''}`}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-sans text-xs font-normal ${action.variant === 'danger' ? 'border-error/40 bg-surface text-error hover:bg-error-subtle' : 'border-subtle bg-surface text-primary hover:border-default hover:bg-surface-elevated'}`}
                 onClick={() => action.onClick(new Set(effectiveSelected))}
               >
-                {action.icon ? <span className="origin-bulk-bar-btn-icon" aria-hidden>{action.icon}</span> : null}
+                {action.icon ? <span className="inline-flex" aria-hidden>{action.icon}</span> : null}
                 <span>{action.label}</span>
               </button>
             ))}
           </div>
           <button
             type="button"
-            className="origin-bulk-bar-clear"
+            className="inline-flex size-6 items-center justify-center rounded-control border-0 bg-transparent text-muted hover:bg-surface hover:text-primary"
             onClick={() => {
               const empty = new Set<string>()
               if (selectedKeys === undefined) setInternalSelected(empty)
@@ -632,22 +632,22 @@ export function DataTable<T>({
       ) : null}
       <div
         ref={virtualized ? scrollRef : undefined}
-        className={fullBleed ? 'origin-table-wrap is-fullbleed' : 'origin-table-wrap'}
+        className={fullBleed ? 'overflow-x-hidden overflow-y-auto border-y border-subtle bg-surface' : 'overflow-x-hidden overflow-y-auto rounded-card border border-subtle bg-surface'}
         style={virtualized ? ({ maxHeight: virtualizedMaxHeight, overflowY: 'auto' } as CSSProperties) : undefined}
       >
-        {loading && rows.length === 0 ? <div className="origin-panel-body"><Skeleton lines={5} /></div> : (
-          <table className={fullBleed ? 'origin-table is-grid' : 'origin-table'}>
+        {loading && rows.length === 0 ? <div className="flex flex-col gap-3 p-3"><Skeleton lines={5} /></div> : (
+          <table className={fullBleed ? 'w-full border-separate border-spacing-0 text-[13px] [&_td]:min-w-[180px] [&_th]:min-w-[180px] [&_td]:border-r [&_th]:border-r [&_td]:border-subtle [&_th]:border-subtle [&_td:last-child]:border-r-0 [&_th:last-child]:border-r-0' : 'w-full border-separate border-spacing-0 text-[13px]'}>
             <caption className="sr-only">{caption}</caption>
-            <thead style={virtualized ? { position: 'sticky', top: 0, zIndex: 2, background: 'var(--origin-bg, var(--origin-surface))' } : undefined}>
+            <thead style={virtualized ? { position: 'sticky', top: 0, zIndex: 2, background: 'var(--surface-default)' } : undefined}>
               <tr>
                 {showIndex ? (
-                  <th scope="col" className={`origin-rownum${selectable ? ' origin-select-head' : ''}`} aria-label={selectable ? 'Select all' : 'Row'}>
+                  <th scope="col" className={`relative h-9 w-14 min-w-14 border-b border-subtle bg-surface-elevated px-0 text-center align-middle font-sans text-xs font-normal text-muted tabular-nums`} aria-label={selectable ? 'Select all' : 'Row'}>
                     {selectable ? (
-                      <label className="origin-select-cell">
+                      <label className="absolute inset-0 flex items-center justify-center">
                         <input
                           ref={selectAllRef}
                           type="checkbox"
-                          className="origin-select-check"
+                          className="m-0 size-3.5 cursor-pointer accent-[var(--action-secondary)]"
                           checked={allSelected}
                           onChange={() => toggleAll(pagedKeys)}
                           aria-label={allSelected ? 'Deselect all' : 'Select all'}
@@ -660,31 +660,31 @@ export function DataTable<T>({
                   <th
                     key={column.key}
                     scope="col"
-                    className="origin-table-th"
+                    className="group relative sticky top-0 z-[2] h-9 border-b border-subtle bg-surface-elevated px-3.5 text-left align-middle font-sans text-xs font-normal text-muted"
                     style={columnWidths[column.key] ? { width: columnWidths[column.key], minWidth: columnWidths[column.key] } : undefined}
                   >
                     <div
-                      className="origin-th-resize"
+                      className="absolute top-0 right-[-4px] bottom-0 z-[4] w-2 cursor-col-resize select-none after:absolute after:top-0 after:bottom-0 after:left-1/2 after:ml-[-1px] after:w-0.5 after:bg-transparent hover:after:bg-focus"
                       role="separator"
                       aria-orientation="vertical"
                       aria-label={`Resize ${column.header}`}
                       onMouseDown={(event) => startColumnResize(column.key, event)}
                     />
-                    <div className="origin-th">
+                    <div className="relative inline-flex w-full items-center gap-1.5">
                       {column.sortable ? (
-                        <button className="origin-sort" type="button" onClick={() => toggleSort(column.key)}>
-                          {column.icon ? <span className="origin-th-icon" aria-hidden>{column.icon}</span> : null}
+                        <button className="inline-flex items-center gap-1.5 border-0 bg-transparent p-0 font-sans text-xs font-normal text-inherit whitespace-nowrap cursor-pointer" type="button" onClick={() => toggleSort(column.key)}>
+                          {column.icon ? <span className="inline-flex text-muted" aria-hidden>{column.icon}</span> : null}
                           <span>{column.header}</span>
                           {sort?.key === column.key ? <span aria-hidden>{sort.dir === 'asc' ? ' ↑' : ' ↓'}</span> : null}
                         </button>
                       ) : (
-                        <span className="origin-th-label">
-                          {column.icon ? <span className="origin-th-icon" aria-hidden>{column.icon}</span> : null}
+                        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                          {column.icon ? <span className="inline-flex text-muted" aria-hidden>{column.icon}</span> : null}
                           <span>{column.header}</span>
                         </span>
                       )}
                       <button
-                        className="origin-th-caret"
+                        className="ml-auto inline-flex size-5 items-center justify-center rounded border-0 bg-transparent p-0 text-muted opacity-0 hover:bg-surface-sunken hover:text-primary group-hover:opacity-100 focus-visible:opacity-100 aria-expanded:opacity-100"
                         type="button"
                         aria-label={`${column.header} options`}
                         aria-expanded={menuKey === column.key}
@@ -693,11 +693,11 @@ export function DataTable<T>({
                         <ChevronDown size={14} strokeWidth={1.75} aria-hidden />
                       </button>
                       {menuKey === column.key ? (
-                        <div className="origin-th-menu" ref={menuRef} role="menu">
+                        <div className="absolute top-[calc(100%+4px)] left-0 z-20 min-w-[200px] rounded-control border border-subtle bg-surface-elevated p-1 shadow-popover" ref={menuRef} role="menu">
                           <button
                             type="button"
                             role="menuitem"
-                            className="origin-th-menu-item"
+                            className="inline-flex w-full items-center gap-2 rounded border-0 bg-transparent px-2 py-1.5 text-left font-sans text-[13px] font-normal text-primary hover:bg-surface-sunken"
                             onClick={() => addFilter(column.key)}
                           >
                             <Filter size={14} strokeWidth={1.75} aria-hidden />
@@ -713,7 +713,7 @@ export function DataTable<T>({
             <tbody>
               {paged.length === 0 ? (
                 <tr>
-                  <td colSpan={totalColumns}>{empty}</td>
+                  <td className="h-11 border-b border-subtle bg-surface px-3.5 text-left align-middle text-muted" colSpan={totalColumns}>{empty}</td>
                 </tr>
               ) : virtualized ? (
                 <>
@@ -731,17 +731,17 @@ export function DataTable<T>({
                         key={key}
                         data-index={vi.index}
                         ref={virtualizer.measureElement}
-                        className={rowSelected ? 'is-selected' : undefined}
+                        className={`group ${rowSelected ? 'bg-accent-subtle' : 'hover:[&>td]:bg-canvas'}`}
                       >
                         {showIndex ? (
-                          <td className={`origin-rownum${selectable ? ' origin-select-cell-wrap' : ''}${rowSelected ? ' is-selected' : ''}`}>
+                          <td className={`relative h-11 w-14 min-w-14 border-b border-subtle px-0 text-center align-middle font-sans text-[13px] font-normal tabular-nums text-muted ${rowSelected ? 'bg-accent-subtle' : 'bg-surface'}`}>
                             {selectable ? (
                               <>
-                                <span className="origin-rownum-text">{vi.index + 1}</span>
-                                <label className="origin-select-cell">
+                                <span className="inline-block group-hover:invisible">{vi.index + 1}</span>
+                                <label className={`absolute inset-0 flex items-center justify-center ${rowSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 focus-within:opacity-100'}`}>
                                   <input
                                     type="checkbox"
-                                    className="origin-select-check"
+                                    className="m-0 size-3.5 cursor-pointer accent-[var(--action-secondary)]"
                                     checked={rowSelected}
                                     onChange={(event) => toggleRow(key, (event.nativeEvent as globalThis.MouseEvent).shiftKey, pagedKeys)}
                                     aria-label={rowSelected ? 'Deselect row' : 'Select row'}
@@ -760,7 +760,7 @@ export function DataTable<T>({
                           return (
                             <td
                               key={column.key}
-                              className={cellClassName(selected, marker)}
+                              className={`relative h-11 border-b border-subtle bg-surface px-3.5 text-left align-middle ${cellClassName(selected, marker) ?? ''}`}
                               onMouseDown={cellSelection ? (event) => startCellSelection(vi.index, colIndex, event.shiftKey) : undefined}
                               onMouseEnter={(event) => {
                                 if (cellSelection) extendCellSelection(vi.index, colIndex)
@@ -789,16 +789,16 @@ export function DataTable<T>({
                 const key = rowKey(row)
                 const rowSelected = selectable && effectiveSelected.has(key)
                 return (
-                  <tr key={key} className={rowSelected ? 'is-selected' : undefined}>
+                  <tr key={key} className={`group ${rowSelected ? 'bg-accent-subtle' : 'hover:[&>td]:bg-canvas'}`}>
                     {showIndex ? (
-                      <td className={`origin-rownum${selectable ? ' origin-select-cell-wrap' : ''}${rowSelected ? ' is-selected' : ''}`}>
+                      <td className={`relative h-11 w-14 min-w-14 border-b border-subtle px-0 text-center align-middle font-sans text-[13px] font-normal tabular-nums text-muted ${rowSelected ? 'bg-accent-subtle' : 'bg-surface'}`}>
                         {selectable ? (
                           <>
-                            <span className="origin-rownum-text">{index + 1}</span>
-                            <label className="origin-select-cell">
+                            <span className="inline-block group-hover:invisible">{index + 1}</span>
+                            <label className={`absolute inset-0 flex items-center justify-center ${rowSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 focus-within:opacity-100'}`}>
                               <input
                                 type="checkbox"
-                                className="origin-select-check"
+                                className="m-0 size-3.5 cursor-pointer accent-[var(--action-secondary)]"
                                 checked={rowSelected}
                                 onChange={(event) => toggleRow(key, (event.nativeEvent as globalThis.MouseEvent).shiftKey, pagedKeys)}
                                 aria-label={rowSelected ? 'Deselect row' : 'Select row'}
@@ -817,7 +817,7 @@ export function DataTable<T>({
                       return (
                         <td
                           key={column.key}
-                          className={cellClassName(selected, marker)}
+                          className={`relative h-11 border-b border-subtle bg-surface px-3.5 text-left align-middle ${cellClassName(selected, marker) ?? ''}`}
                           onMouseDown={cellSelection ? (event) => startCellSelection(index, colIndex, event.shiftKey) : undefined}
                           onMouseEnter={(event) => {
                             if (cellSelection) extendCellSelection(index, colIndex)
@@ -837,20 +837,20 @@ export function DataTable<T>({
                 )
               })}
               {canTruncate ? (
-                <tr className="origin-expand-row">
+                <tr className="">
                   <td colSpan={totalColumns}>
                     <button
                       type="button"
-                      className="origin-expand-btn"
+                      className="flex w-full items-center gap-3 border-0 bg-transparent px-4 py-3.5 font-sans text-[13px] font-normal text-muted hover:text-primary"
                       onClick={() => setExpanded((current) => !current)}
                       aria-expanded={expanded}
                     >
-                      <span className="origin-expand-rule" aria-hidden />
-                      <span className="origin-expand-label">
+                      <span className="h-px flex-1 bg-subtle" aria-hidden />
+                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                         {expanded ? 'Show less' : `Show all ${paged.length.toLocaleString('en-US')} items`}
                         {expanded ? <ChevronUp size={14} strokeWidth={1.75} aria-hidden /> : <ChevronDown size={14} strokeWidth={1.75} aria-hidden />}
                       </span>
-                      <span className="origin-expand-rule" aria-hidden />
+                      <span className="h-px flex-1 bg-subtle" aria-hidden />
                     </button>
                   </td>
                 </tr>
@@ -879,15 +879,15 @@ function FilterBar<T>({
   onClear: () => void
 }) {
   return (
-    <div className="origin-filterbar" role="region" aria-label="Active filters">
-      <div className="origin-filterbar-rules">
+    <div className="flex flex-col gap-2 border border-b-0 border-subtle bg-surface px-3.5 py-3" role="region" aria-label="Active filters">
+      <div className="flex flex-col gap-1.5">
         {rules.map((rule, index) => {
           const opMeta = OPERATORS.find((op) => op.id === rule.operator)
           return (
-            <div className="origin-filterbar-rule" key={rule.id}>
-              <span className="origin-filterbar-conj">{index === 0 ? 'Where' : 'And'}</span>
+            <div className="grid grid-cols-1 items-center gap-2 md:grid-cols-[64px_minmax(160px,220px)_minmax(140px,200px)_minmax(180px,1fr)_28px]" key={rule.id}>
+              <span className="pl-1 font-sans text-xs font-normal lowercase text-muted">{index === 0 ? 'Where' : 'And'}</span>
               <select
-                className="origin-filterbar-select is-col"
+                className="h-8 rounded-control border border-subtle bg-input px-2.5 font-sans text-sm text-primary focus:outline-none focus:border-focus"
                 aria-label="Column"
                 value={rule.columnKey}
                 onChange={(event) => onUpdate(rule.id, { columnKey: event.target.value })}
@@ -897,7 +897,7 @@ function FilterBar<T>({
                 ))}
               </select>
               <select
-                className="origin-filterbar-select is-op"
+                className="h-8 rounded-control border border-subtle bg-input px-2.5 font-sans text-sm text-primary focus:outline-none focus:border-focus"
                 aria-label="Operator"
                 value={rule.operator}
                 onChange={(event) => onUpdate(rule.id, { operator: event.target.value as Operator })}
@@ -907,7 +907,7 @@ function FilterBar<T>({
                 ))}
               </select>
               <input
-                className="origin-filterbar-value"
+                className="h-8 rounded-control border border-subtle bg-input px-2.5 font-sans text-sm text-primary focus:outline-none focus:border-focus disabled:bg-surface-sunken disabled:text-muted"
                 aria-label="Value"
                 placeholder={opMeta?.needsValue ? 'Value' : ''}
                 value={rule.value}
@@ -916,7 +916,7 @@ function FilterBar<T>({
               />
               <button
                 type="button"
-                className="origin-filterbar-remove"
+                className="inline-flex size-7 items-center justify-center rounded border-0 bg-transparent text-muted hover:bg-surface-elevated hover:text-primary"
                 aria-label={`Remove filter: ${columns.find((c) => c.key === rule.columnKey)?.header ?? ''} ${OPERATOR_LABEL[rule.operator]}`}
                 onClick={() => onRemove(rule.id)}
               >
@@ -926,11 +926,11 @@ function FilterBar<T>({
           )
         })}
       </div>
-      <div className="origin-filterbar-actions">
-        <button type="button" className="origin-filterbar-btn" onClick={onAdd}>
+      <div className="flex items-center gap-3">
+        <button type="button" className="inline-flex items-center gap-1.5 rounded border-0 bg-transparent px-2 py-1 font-sans text-sm font-normal text-secondary hover:bg-surface-elevated hover:text-primary" onClick={onAdd}>
           <Plus size={14} strokeWidth={1.75} aria-hidden /> Add filter
         </button>
-        <button type="button" className="origin-filterbar-btn is-clear" onClick={onClear}>
+        <button type="button" className="inline-flex items-center gap-1.5 rounded border-0 bg-transparent px-2 py-1 font-sans text-sm font-normal text-error hover:bg-error-subtle" onClick={onClear}>
           <X size={14} strokeWidth={1.75} aria-hidden /> Clear filters
         </button>
       </div>
@@ -993,30 +993,31 @@ function ControlButton({
   return (
     <button
       type="button"
-      className={`origin-control-btn${active ? ' is-active' : ''}${label ? '' : ' is-icon-only'}`}
+      data-table-control=""
+      className={`inline-flex h-[30px] items-center gap-1.5 rounded-control border font-sans text-[13px] font-normal ${label ? 'px-2.5' : 'px-2'} ${active ? 'border-subtle bg-surface-elevated text-primary' : 'border-transparent bg-transparent text-secondary hover:bg-surface-elevated hover:text-primary'}`}
       onClick={onClick}
       aria-label={ariaLabel ?? label}
       aria-pressed={active}
     >
-      <span className="origin-control-icon" aria-hidden>{icon}</span>
-      {label ? <span className="origin-control-label">{label}</span> : null}
+      <span className="inline-flex items-center" aria-hidden>{icon}</span>
+      {label ? <span className="whitespace-nowrap">{label}</span> : null}
     </button>
   )
 }
 
 function ViewsPopover({ viewName }: { viewName: string }) {
   return (
-    <div className="origin-popover" role="menu">
-      <button type="button" className="origin-popover-item is-active" role="menuitem">
+    <div className="absolute top-[calc(100%+6px)] left-0 z-40 flex min-w-[220px] flex-col gap-1 rounded-card border border-subtle bg-surface-elevated p-1.5 shadow-popover [animation:ui-dropdown-in_120ms_ease]" role="menu">
+      <button type="button" className="inline-flex w-full items-center gap-2 rounded-control border-0 bg-surface-sunken px-2 py-1.5 text-left font-sans text-[13px] font-normal text-primary" role="menuitem">
         <LayoutList size={14} strokeWidth={1.75} aria-hidden />
         <span>{viewName}</span>
-        <Check size={14} strokeWidth={2} aria-hidden className="origin-popover-check" />
+        <Check size={14} strokeWidth={2} aria-hidden className="ml-auto text-accent" />
       </button>
-      <div className="origin-popover-sep" />
-      <button type="button" className="origin-popover-item is-disabled" role="menuitem" disabled>
+      <div className="my-1 h-px bg-subtle" />
+      <button type="button" className="inline-flex w-full cursor-not-allowed items-center gap-2 rounded-control border-0 bg-transparent px-2 py-1.5 text-left font-sans text-[13px] font-normal text-muted" role="menuitem" disabled>
         <span>Rename view</span>
       </button>
-      <button type="button" className="origin-popover-item is-disabled" role="menuitem" disabled>
+      <button type="button" className="inline-flex w-full cursor-not-allowed items-center gap-2 rounded-control border-0 bg-transparent px-2 py-1.5 text-left font-sans text-[13px] font-normal text-muted" role="menuitem" disabled>
         <span>Duplicate view</span>
       </button>
     </div>
@@ -1041,11 +1042,11 @@ function ColumnsPopover<T>({
   const [query, setQuery] = useState('')
   const filtered = columns.filter((column) => column.header.toLowerCase().includes(query.trim().toLowerCase()))
   return (
-    <div className="origin-popover is-wide" role="dialog" aria-label="Column visibility">
-      <div className="origin-popover-search">
+    <div className="absolute top-[calc(100%+6px)] left-0 z-40 flex min-w-[320px] flex-col gap-1 rounded-card border border-subtle bg-surface-elevated p-1.5 shadow-popover [animation:ui-dropdown-in_120ms_ease]" role="dialog" aria-label="Column visibility">
+      <div className="flex items-center gap-2 rounded-control border border-subtle px-2 py-1.5">
         <Search size={14} strokeWidth={1.75} aria-hidden />
         <input
-          className="origin-popover-search-input"
+          className="min-w-0 flex-1 border-0 bg-transparent font-sans text-sm text-primary outline-none focus:outline-none"
           type="text"
           placeholder="Search"
           value={query}
@@ -1053,14 +1054,14 @@ function ColumnsPopover<T>({
           autoFocus
         />
       </div>
-      <div className="origin-popover-list">
+      <div className="flex max-h-80 flex-col gap-0.5 overflow-y-auto">
         {filtered.map((column) => {
           const isHidden = hidden.has(column.key)
           return (
-            <div key={column.key} className={`origin-column-row${isHidden ? ' is-dim' : ''}`}>
+            <div key={column.key} className={`group/col grid grid-cols-[28px_minmax(0,1fr)_24px] items-center gap-1 rounded-control px-1 py-0.5 hover:bg-surface-sunken ${isHidden ? 'text-muted' : ''}`}>
               <button
                 type="button"
-                className="origin-column-row-visibility"
+                className="inline-flex size-7 items-center justify-center rounded-control border-0 bg-transparent text-muted hover:bg-surface-elevated hover:text-primary"
                 aria-label={isHidden ? `Show ${column.header}` : `Hide ${column.header}`}
                 aria-pressed={!isHidden}
                 onClick={() => onToggle(column.key)}
@@ -1073,7 +1074,7 @@ function ColumnsPopover<T>({
               </button>
               {onRename ? (
                 <input
-                  className="origin-column-row-name"
+                  className="min-w-0 rounded-control border border-transparent bg-transparent px-1.5 py-1 font-sans text-[13px] text-primary hover:border-subtle focus:border-subtle focus:outline-none"
                   defaultValue={column.header}
                   onBlur={(event) => {
                     const next = event.currentTarget.value.trim() || column.header
@@ -1081,12 +1082,12 @@ function ColumnsPopover<T>({
                   }}
                 />
               ) : (
-                <span className="origin-column-row-name is-static">{column.header}</span>
+                <span className="min-w-0 px-1.5 py-1 font-sans text-[13px] text-primary">{column.header}</span>
               )}
               {onRemove ? (
                 <button
                   type="button"
-                  className="origin-icon-action origin-column-row-remove"
+                  className="inline-flex size-6 items-center justify-center rounded-control border-0 bg-transparent text-muted opacity-0 group-hover/col:opacity-100 hover:bg-surface-elevated hover:text-primary"
                   aria-label={`Remove ${column.header}`}
                   onClick={() => onRemove(column.key)}
                 >
@@ -1096,10 +1097,10 @@ function ColumnsPopover<T>({
             </div>
           )
         })}
-        {filtered.length === 0 ? <div className="origin-popover-empty">No columns match.</div> : null}
+        {filtered.length === 0 ? <div className="px-2 py-2 font-sans text-[13px] text-muted">No columns match.</div> : null}
       </div>
       {onAdd ? (
-        <button type="button" className="origin-popover-btn is-wide" onClick={onAdd}>
+        <button type="button" className="mt-1.5 inline-flex w-full items-center justify-center gap-1.5 rounded-control border border-dashed border-subtle bg-surface px-2.5 py-1.5 font-sans text-[13px] text-primary hover:bg-surface-sunken" onClick={onAdd}>
           <Plus size={14} strokeWidth={1.75} aria-hidden />
           <span>Add column</span>
         </button>
@@ -1129,22 +1130,22 @@ function RowsPopover({
     onSave(nextStart, nextLimit)
   }
   return (
-    <div className="origin-popover is-wide" role="dialog" aria-label="Row range">
-      <label className="origin-popover-label">
+    <div className="absolute top-[calc(100%+6px)] left-0 z-40 flex min-w-[320px] flex-col gap-1 rounded-card border border-subtle bg-surface-elevated p-1.5 shadow-popover [animation:ui-dropdown-in_120ms_ease]" role="dialog" aria-label="Row range">
+      <label className="flex flex-col gap-1 px-2 py-1.5 font-sans text-[13px] text-secondary">
         <span>Starting row</span>
         <input
-          className="origin-popover-input"
+          className="rounded-control border border-subtle bg-input px-2 py-1.5 font-sans text-sm text-primary focus:outline-none focus:border-focus"
           type="number"
           min={0}
           value={startText}
           onChange={(event) => setStartText(event.target.value)}
         />
       </label>
-      <label className="origin-popover-label">
+      <label className="flex flex-col gap-1 px-2 py-1.5 font-sans text-[13px] text-secondary">
         <span>Row limit</span>
-        <span className="origin-popover-help">Leave empty to remove limit</span>
+        <span className="text-xs text-muted">Leave empty to remove limit</span>
         <input
-          className="origin-popover-input"
+          className="rounded-control border border-subtle bg-input px-2 py-1.5 font-sans text-sm text-primary focus:outline-none focus:border-focus"
           type="number"
           min={1}
           placeholder="eg, 100"
@@ -1152,11 +1153,11 @@ function RowsPopover({
           onChange={(event) => setLimitText(event.target.value)}
         />
       </label>
-      <div className="origin-popover-actions">
-        <button type="button" className="origin-popover-btn" onClick={onShowAll}>
+      <div className="flex justify-end gap-1.5 px-2 pt-1.5 pb-0.5">
+        <button type="button" className="inline-flex items-center gap-1.5 rounded-full border border-subtle bg-surface px-2.5 py-1.5 font-sans text-[13px] text-primary hover:bg-surface-elevated" onClick={onShowAll}>
           Show all rows
         </button>
-        <button type="button" className="origin-popover-btn is-primary" onClick={save}>
+        <button type="button" className="inline-flex items-center gap-1.5 rounded-full border border-transparent bg-action-primary px-2.5 py-1.5 font-sans text-[13px] text-inverse hover:bg-action-primary-hover" onClick={save}>
           Save changes
         </button>
       </div>
@@ -1174,14 +1175,14 @@ function FiltersPopover({
   onClear: () => void
 }) {
   return (
-    <div className="origin-popover" role="dialog" aria-label="Filters">
-      <button type="button" className="origin-popover-item" onClick={onAdd}>
+    <div className="absolute top-[calc(100%+6px)] left-0 z-40 flex min-w-[220px] flex-col gap-1 rounded-card border border-subtle bg-surface-elevated p-1.5 shadow-popover [animation:ui-dropdown-in_120ms_ease]" role="dialog" aria-label="Filters">
+      <button type="button" className="inline-flex w-full items-center gap-2 rounded-control border-0 bg-transparent px-2 py-1.5 text-left font-sans text-[13px] font-normal text-primary hover:bg-surface-sunken" onClick={onAdd}>
         <Plus size={14} strokeWidth={1.75} aria-hidden />
         <span>Add filter</span>
       </button>
       <button
         type="button"
-        className={`origin-popover-item${hasRules ? '' : ' is-disabled'}`}
+        className={`inline-flex w-full items-center gap-2 rounded-control border-0 bg-transparent px-2 py-1.5 text-left font-sans text-[13px] font-normal ${hasRules ? 'text-primary hover:bg-surface-sunken' : 'cursor-not-allowed text-muted'}`}
         onClick={hasRules ? onClear : undefined}
         disabled={!hasRules}
       >
@@ -1206,18 +1207,18 @@ function SortPopover<T>({
   onRemove: (id: string) => void
 }) {
   return (
-    <div className="origin-popover is-wide" role="dialog" aria-label="Sort">
+    <div className="absolute top-[calc(100%+6px)] left-0 z-40 flex min-w-[320px] flex-col gap-1 rounded-card border border-subtle bg-surface-elevated p-1.5 shadow-popover [animation:ui-dropdown-in_120ms_ease]" role="dialog" aria-label="Sort">
       {rules.length === 0 ? (
-        <div className="origin-popover-empty">No sort applied.</div>
+        <div className="px-2 py-2 font-sans text-[13px] text-muted">No sort applied.</div>
       ) : (
-        <div className="origin-popover-list">
+        <div className="flex max-h-80 flex-col gap-0.5 overflow-y-auto">
           {rules.map((rule) => (
-            <div key={rule.id} className="origin-sort-row">
-              <span className="origin-sort-handle" aria-hidden>
+            <div key={rule.id} className="grid grid-cols-[20px_minmax(0,1fr)_minmax(0,1fr)_32px] items-center gap-1.5 p-0.5">
+              <span className="inline-flex items-center justify-center text-muted" aria-hidden>
                 <GripVertical size={12} strokeWidth={1.75} />
               </span>
               <select
-                className="origin-popover-select"
+                className="rounded-control border border-subtle bg-input px-2 py-1.5 font-sans text-sm text-primary focus:outline-none focus:border-focus"
                 value={rule.columnKey}
                 onChange={(event) => onUpdate(rule.id, { columnKey: event.target.value })}
                 aria-label="Column"
@@ -1227,7 +1228,7 @@ function SortPopover<T>({
                 ))}
               </select>
               <select
-                className="origin-popover-select"
+                className="rounded-control border border-subtle bg-input px-2 py-1.5 font-sans text-sm text-primary focus:outline-none focus:border-focus"
                 value={rule.dir}
                 onChange={(event) => onUpdate(rule.id, { dir: event.target.value as 'asc' | 'desc' })}
                 aria-label="Direction"
@@ -1237,7 +1238,7 @@ function SortPopover<T>({
               </select>
               <button
                 type="button"
-                className="origin-popover-icon-btn"
+                className="inline-flex size-7 items-center justify-center rounded-control border border-transparent bg-transparent text-secondary hover:bg-surface-sunken hover:text-primary"
                 aria-label="Remove sort"
                 onClick={() => onRemove(rule.id)}
               >
@@ -1247,7 +1248,7 @@ function SortPopover<T>({
           ))}
         </div>
       )}
-      <button type="button" className="origin-popover-btn is-wide" onClick={onAdd}>
+      <button type="button" className="mt-1.5 inline-flex w-full items-center justify-center gap-1.5 rounded-control border border-dashed border-subtle bg-surface px-2.5 py-1.5 font-sans text-[13px] text-primary hover:bg-surface-sunken" onClick={onAdd}>
         <Plus size={14} strokeWidth={1.75} aria-hidden />
         <span>Add sort</span>
       </button>
@@ -1257,11 +1258,11 @@ function SortPopover<T>({
 
 function SearchPopover({ query, onChange }: { query: string; onChange: (value: string) => void }) {
   return (
-    <div className="origin-popover" role="dialog" aria-label="Search">
-      <div className="origin-popover-search">
+    <div className="absolute top-[calc(100%+6px)] left-0 z-40 flex min-w-[220px] flex-col gap-1 rounded-card border border-subtle bg-surface-elevated p-1.5 shadow-popover [animation:ui-dropdown-in_120ms_ease]" role="dialog" aria-label="Search">
+      <div className="flex items-center gap-2 rounded-control border border-subtle px-2 py-1.5">
         <Search size={14} strokeWidth={1.75} aria-hidden />
         <input
-          className="origin-popover-search-input"
+          className="min-w-0 flex-1 border-0 bg-transparent font-sans text-sm text-primary outline-none focus:outline-none"
           type="text"
           placeholder="Search"
           value={query}
@@ -1275,8 +1276,8 @@ function SearchPopover({ query, onChange }: { query: string; onChange: (value: s
 
 function cellClassName(selected: boolean, marker: CellMarker | null): string | undefined {
   const parts: string[] = []
-  if (selected) parts.push('is-cell-selected')
-  if (marker) parts.push('has-cell-marker', `has-cell-marker-${marker.tone}`)
+  if (selected) parts.push('bg-accent-subtle shadow-[inset_0_0_0_1px_var(--line-focus)] select-none')
+  if (marker) parts.push('relative')
   return parts.length === 0 ? undefined : parts.join(' ')
 }
 
@@ -1300,7 +1301,7 @@ function CellHoverCard({
   const top = Math.max(8, rect.top)
   return (
     <div
-      className="origin-cell-hover-card"
+      className="max-h-[60vh] overflow-auto rounded-card border border-subtle bg-surface-elevated p-3 shadow-popover"
       style={{ position: 'fixed', top, left, width: CELL_HOVER_WIDTH, zIndex: 1050 }}
       onMouseEnter={() => onEnter(rect, children)}
       onMouseLeave={onLeave}
@@ -1316,7 +1317,7 @@ function CellMarkerDot({ marker }: { marker: CellMarker }) {
     return (
       <button
         type="button"
-        className="origin-cell-marker"
+        className={`absolute top-0 right-0 size-2.5 cursor-pointer border-0 p-0 [clip-path:polygon(100%_0,0_0,100%_100%)] ${marker.tone === 'warning' ? 'bg-warning' : marker.tone === 'danger' ? 'bg-error' : 'bg-[var(--fg-accent)]'}`}
         aria-label={label}
         title={label}
         onMouseDown={(event) => event.stopPropagation()}
@@ -1327,5 +1328,5 @@ function CellMarkerDot({ marker }: { marker: CellMarker }) {
       />
     )
   }
-  return <span className="origin-cell-marker" aria-hidden title={label} />
+  return <span className={`absolute top-0 right-0 size-2.5 border-0 p-0 [clip-path:polygon(100%_0,0_0,100%_100%)] ${marker.tone === 'warning' ? 'bg-warning' : marker.tone === 'danger' ? 'bg-error' : 'bg-[var(--fg-accent)]'}`} aria-hidden title={label} />
 }
